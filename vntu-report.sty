@@ -152,6 +152,14 @@
 \setlength{\cftsubsecnumwidth}{2.5em}
 \setlength{\cftsubsubsecnumwidth}{3.5em}
 
+% Unnumbered structural elements (ВСТУП, ВИСНОВКИ, ...) are listed in the table
+% of contents too. The optional argument is the entry text when it differs from
+% the heading: the standard's example sets entries in sentence case.
+\NewDocumentCommand{\structsection}{o m}{%
+  \section*{#2}%
+  \addcontentsline{toc}{section}{\IfValueTF{#1}{#1}{#2}}%
+}
+
 % Lists: the label starts at a paragraph indent, wrapped lines return to the
 % left margin, and each nesting level moves one more indent to the right.
 \setlist{
