@@ -52,6 +52,7 @@
       font=\footnotesize, align=center},
     decision/.style={draw, diamond, aspect=2.2, text width=20mm, inner sep=1pt,
       font=\footnotesize, align=center},
+    branch/.style={font=\footnotesize},
     arr/.style={-{Stealth[length=2mm]}}]
   \node[terminal] (start) {Початок проходу};
   \node[decision, below=of start] (compare) {$a_i > a_{i+1}$?};
@@ -60,12 +61,12 @@
   \node[decision, below=of increment] (endcheck) {$i = n-1$?};
   \node[terminal, below=of endcheck] (finish) {Кінець проходу};
   \draw[arr] (start) -- (compare);
-  \draw[arr] (compare.west) -| node[pos=0.25, above]{Так} (swap.north);
-  \draw[arr] (compare.south) -- node[right]{Ні} (increment.north);
+  \draw[arr] (compare.west) -| node[branch, pos=0.25, above]{Так} (swap.north);
+  \draw[arr] (compare.south) -- node[branch, right]{Ні} (increment.north);
   \draw[arr] (swap.south) |- (increment.west);
   \draw[arr] (increment) -- (endcheck);
-  \draw[arr] (endcheck) -- node[right]{Так} (finish);
-  \draw[arr] (endcheck.east) -- ++(18mm,0) |- node[pos=0.25, right]{Ні} (compare.east);
+  \draw[arr] (endcheck) -- node[branch, right]{Так} (finish);
+  \draw[arr] (endcheck.east) -- ++(18mm,0) |- node[branch, pos=0.25, right]{Ні} (compare.east);
 \end{tikzpicture}
 \caption{Один прохід сортування обміном}\label{fig:scheme}
 \end{figure}
