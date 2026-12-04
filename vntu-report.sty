@@ -192,15 +192,43 @@
 \AddToHook{env/tabularx/begin}{\vntucellfont}
 \AddToHook{env/longtable/begin}{\vntucellfont}
 
-% Typeset code at 12 pt with single spacing and a blank line around the block.
+% Code is set at 12 pt, single-spaced and aligned left, with one blank line
+% above and below the block.
+\newcommand*{\vntucodesep}{\baselineskip}
 \RequirePackage{fancyvrb}
 \RequirePackage{fvextra}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{
-  fontsize=\fontsize{12pt}{12pt}\selectfont,
+  fontsize=\fontsize{12pt}{13.6pt}\selectfont,
   fontfamily=tt,
   breaklines=true,
   baselinestretch=1.0,
-  listparameters=\setlength{\topsep}{\baselineskip}
+  listparameters=\setlength{\topsep}{\vntucodesep}\setlength{\partopsep}{0pt}
+}
+
+% Every paragraph keeps its indent, also the one that follows code or a list.
+\makeatletter
+\newcommand*{\vntukeepindent}{\par\everypar{}\@endpefalse}
+\makeatother
+\AddToHook{env/Verbatim/after}{\vntukeepindent}
+\AddToHook{env/verbatim/after}{\vntukeepindent}
+\AddToHook{env/enumerate/after}{\vntukeepindent}
+\AddToHook{env/itemize/after}{\vntukeepindent}
+
+% A listing is a numbered float: put \caption above a verbatim block, and
+% refer to it with \ref. Numbers follow sections like figures (Лістинг 1.1).
+\newfloat{listing}{H}{lol}
+\floatstyle{plaintop}
+\restylefloat{listing}
+\AddToHook{env/listing/begin}{\renewcommand*{\vntucodesep}{0pt}}
+\counterwithin*{listing}{section}
+\renewcommand{\thelisting}{\ifnum\value{section}>0 \thesection.\fi\arabic{listing}}
+\captionsetup[listing]{
+  name=Лістинг,
+  justification=raggedright,
+  singlelinecheck=false,
+  format=indented,
+  position=top,
+  skip=6pt
 }
 
 \providecommand{\tightlist}{%
