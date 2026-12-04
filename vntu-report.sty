@@ -125,7 +125,7 @@
   \titleformat{\section}[display]{\centering\normalfont}%
     {\MakeUppercase{Додаток}~\thesection}{0pt}{}%
   \titlespacing{\section}{0pt}{12pt}{6pt}%
-  \addtocontents{toc}{\protect\vntutocappendix}%
+  \addtocontents{toc}{\protect\vntutocappendixgroup}%
 }
 \makeatother
 
@@ -173,9 +173,11 @@
 \setlength{\cftsubsecnumwidth}{2.5em}
 \setlength{\cftsubsubsecnumwidth}{3.5em}
 
-% \appendix leaves a marker in the table of contents: the entries after it read
-% "Додаток А Назва", as in the standard's example.
-\newcommand*{\vntutocappendix}{%
+% Group appendix entries under one unnumbered "Додатки" row in the TOC.
+\newcommand*{\vntutocappendixgroup}{%
+  \par
+  \noindent\normalfont\hbox to \linewidth{Додатки\hfil}\par
+  \setlength{\cftsecindent}{1.5em}%
   \renewcommand{\cftsecpresnum}{Додаток~}%
   \settowidth{\cftsecnumwidth}{Додаток~Щ\hspace{0.5em}}%
 }
