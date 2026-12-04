@@ -128,6 +128,14 @@
 \RequirePackage{tocloft}
 \tocloftpagestyle{fancy}
 
+% The heading is ЗМІСТ in capitals, centred, in the same plain type as the
+% section headings.
+\gappto\captionsukrainian{\renewcommand{\contentsname}{ЗМІСТ}}
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\normalsize}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{12pt}
+
 % Lists: the label starts at a paragraph indent, wrapped lines return to the
 % left margin, and each nesting level moves one more indent to the right.
 \setlist{
