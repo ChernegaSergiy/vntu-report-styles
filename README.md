@@ -67,6 +67,16 @@ int main() { return 0; }
 \end{document}
 ```
 
+For a department method that requires a separate divider before the appendices,
+enable the optional centered `ДОДАТКИ` page:
+
+```latex
+\usepackage[appendix-divider]{vntu-report}
+```
+
+By default, no divider page is added. This option adds one page before the
+appendices; it does not change page breaks between individual appendices.
+
 Sections are numbered automatically, so do not type the number into
 `\section{...}`. Figures, tables, listings and formulas are numbered within a
 section (`1.1`); in appendices they take the appendix letter (`А.1`).
