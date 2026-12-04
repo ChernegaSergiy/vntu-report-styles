@@ -336,6 +336,66 @@
 \setlength{\parindent}{1.25cm}
 }
 
+% Title page with the university emblem between the header and the title block.
+% It takes the same six arguments as \makeVNTUtitle. The emblem is read from
+% vntu-emblem.pdf (change \vntuemblem to use another file); if the file is
+% missing the page is built without it.
+\newcommand{\vntuemblem}{vntu-emblem}
+\newcommand{\vntuemblemheight}{4.6cm}
+\newcommand{\makeVNTUemblemtitle}[6]{%
+% Arguments:
+% #1: assignment type (for example, lab or practical assignment)
+% #2: assignment number
+% #3: discipline
+% #4: topic
+% #5: reviewer role
+% #6: reviewer's name
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+Міністерство освіти і науки України\\
+Вінницький національний технічний університет\\
+Факультет інтелектуальних інформаційних технологій та автоматизації\\
+Кафедра комп'ютерних систем управління
+\end{center}
+
+\vfill
+
+\begin{center}
+\IfFileExists{\vntuemblem.pdf}
+  {\includegraphics[height=\vntuemblemheight]{\vntuemblem}}
+  {\PackageWarning{vntu-report}{Emblem file \vntuemblem.pdf not found}}
+\end{center}
+
+\vfill
+
+\begin{center}
+\textbf{#1 № #2}\\
+з дисципліни «#3»\\
+на тему «#4»
+\end{center}
+
+\vfill
+
+\begin{flushright}
+\begin{minipage}{0.55\textwidth}
+Виконав ст. гр. \vntustudentgroup\\
+\vntustudentname\\
+Перевірив #5\\
+#6
+\end{minipage}
+\end{flushright}
+
+\vfill
+
+\begin{center}
+м. Вінниця --- 2026 рік
+\end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\setlength{\parindent}{1.25cm}
+}
+
 \newcommand{\makeOOPtitle}[2]{%
   \makeVNTUtitle{Практична робота}{#1}{Об'єктно-орієнтоване програмування}{#2}{ст. викл. каф. КСУ}{Богдан Білецький}%
 }
