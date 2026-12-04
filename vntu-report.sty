@@ -140,6 +140,9 @@
 \renewcommand{\cftsecfont}{\normalfont}
 \renewcommand{\cftsecpagefont}{\normalfont}
 
+% Every level leads to its page number with dots, as in the standard's example.
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
 % Lists: the label starts at a paragraph indent, wrapped lines return to the
 % left margin, and each nesting level moves one more indent to the right.
 \setlist{
