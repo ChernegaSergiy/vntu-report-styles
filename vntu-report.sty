@@ -1,19 +1,17 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{vntu-report}[2026/10/20 VNTU DSTU 3008:2015 Report Style]
 
-% =============================================================================
-%  Shared VNTU report style package compliant with DSTU 3008:2015.
-%  Used for OOP, database systems, and other disciplines.
-% =============================================================================
+% Shared VNTU report layout for OOP, database systems, and other disciplines.
+% Formatting follows DSTU 3008:2015.
 
-% --- Fonts and language ---
+% Set the document language and report fonts.
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
 \setmainlanguage{ukrainian}
 \setmainfont{Liberation Serif}
 \setmonofont{Liberation Mono}[Scale=MatchLowercase]
 
-% --- DSTU page margins (left 30 mm, right 10 mm, top 20 mm, bottom 20 mm) ---
+% Apply the required page margins and reserve space for headers and footers.
 \RequirePackage{geometry}
 \geometry{
   a4paper,
@@ -26,7 +24,7 @@
   footskip=10mm
 }
 
-% --- Page numbering in the upper-right corner ---
+% Place page numbers in the upper-right corner.
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -34,17 +32,17 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% --- One-and-a-half line spacing ---
+% Use one-and-a-half line spacing and avoid stretching the final page.
 \RequirePackage{setspace}
 \setstretch{1.5}
 \raggedbottom
 
-% --- Paragraph indentation: 1.25 cm ---
+% Set the required paragraph indent and indent the first paragraph.
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 \RequirePackage{indentfirst}
 
-% --- Headings: unbolded, centered or indented ---
+% Format headings without boldface, using the report's spacing and indents.
 \makeatletter
 
 \renewcommand{\section}{\@ifstar{\@reportsection}{\@reportsection}}
@@ -91,36 +89,18 @@
   \@afterheading
 }
 
-% =============================================================================
-% CRITICAL FIX: Ensure 1.25 cm paragraph indentation after any
-% environment (verbatim, enumerate, itemize, figure, table, etc.)
-% and after \captionof.
+% Preserve the required paragraph indent after environments and captions.
 %
-% Problem 1 — the LaTeX kernel's @doendpe mechanism:
-%   When an environment ends, \@doendpe adds code to \everypar that
-%   removes the next paragraph's indentation box using \lastbox.
-%   LaTeX treats text after an environment as a continuation of the
-%   previous paragraph, so the indentation is removed.
-%   DSTU 3008:2015 requires each paragraph to start with a 1.25 cm indent.
+% LaTeX removes indentation after an environment through \@doendpe. The
+% caption package also resets \parindent while formatting \captionof. Both
+% behaviors conflict with the 1.25 cm indent required by DSTU 3008:2015.
 %
-% Problem 2 — \parindent leaking from \captionof:
-%   The caption.sty package uses \@parboxrestore while building a caption,
-%   which resets \parindent to 0pt.
-%   This value leaks out, so the next paragraph loses its indentation.
-%
-% Solution:
-%   1) Disable \@doendpe so it no longer modifies \everypar.
-%   2) Use the para/before hook to enforce \parindent >= 1.25cm before
-%      each paragraph (fixing the \captionof leak).
-% =============================================================================
-
-% Fix 1: Disable @doendpe.
+% Disable the environment-end adjustment so the next paragraph keeps its indent.
 \def\@doendpe{\@endpefalse}
 \def\propagate@doendpe{\@endpefalse}
 
-% Fix 2: Prevent \parindent=0pt from leaking out of \captionof and
-% synchronize vertical spacing with figure[H] floats.
-% The begindocument/end hook runs after caption.sty's internal hooks.
+% Restore indentation after \captionof. This hook runs after the caption
+% package has registered its own hooks.
 \AddToHook{begindocument/end}{%
   \let\real@captionof\captionof
   \def\captionof#1#2{%
@@ -137,7 +117,7 @@
 
 \makeatother
 
-% --- Lists under DSTU ---
+% Set list indentation and vertical spacing.
 \RequirePackage{enumitem}
 \setlist{
   leftmargin=1.25cm,
@@ -148,12 +128,12 @@
   itemsep=0pt
 }
 
-% --- Figures and captions ---
+% Center figure captions and use the report's label separator.
 \RequirePackage{graphicx}
 \RequirePackage{caption}
 \RequirePackage{float}
 
-% Spacing before/after [H] figures equals one blank line (~12 pt under DSTU).
+% Keep spacing around [H] figures consistent with the document text.
 \setlength{\intextsep}{12pt plus 2pt minus 2pt}
 \setlength{\floatsep}{12pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
@@ -169,7 +149,7 @@
   belowskip=0pt
 }
 
-% --- Code listings: monospaced, single-spaced ---
+% Typeset code in a smaller monospaced font with single line spacing.
 \RequirePackage{fancyvrb}
 \RequirePackage{fvextra}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{
@@ -182,21 +162,22 @@
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
-% --- Student details (defaults: Serhii Cherneha) ---
+% These student details are defaults; override them with \studentgroup or
+% \studentname before creating a title page.
 \newcommand{\vntustudentgroup}{2АКІТР-25б}
 \newcommand{\vntustudentname}{Сергій Чернега}
 \newcommand{\studentgroup}[1]{\renewcommand{\vntustudentgroup}{#1}}
 \newcommand{\studentname}[1]{\renewcommand{\vntustudentname}{#1}}
 
-% --- Department and discipline title pages ---
-
+% Build a title page from the assignment and reviewer details.
 \newcommand{\makeVNTUtitle}[6]{%
+% Arguments:
 % #1: assignment type (for example, lab or practical assignment)
 % #2: assignment number
 % #3: discipline
 % #4: topic
 % #5: reviewer role
-% #6: reviewer's surname and initials
+% #6: reviewer's name
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{center}
@@ -235,7 +216,6 @@
 \setlength{\parindent}{1.25cm}
 }
 
-% Convenience commands for specific disciplines.
 \newcommand{\makeOOPtitle}[2]{%
   \makeVNTUtitle{Практична робота}{#1}{Об'єктно-орієнтоване програмування}{#2}{ст. викл. каф. КСУ}{Богдан Білецький}%
 }
