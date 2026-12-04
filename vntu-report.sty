@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{vntu-report}[2026/10/20 VNTU DSTU 3008:2015 Report Style]
+\ProvidesPackage{vntu-report}[2026/12/04 VNTU DSTU 3008:2015 Report Style]
 
 % Shared VNTU report layout for OOP, database systems, and other disciplines.
 % Formatting follows DSTU 3008:2015.
@@ -54,6 +54,10 @@
 \RequirePackage{setspace}
 \setstretch{1.5}
 \raggedbottom
+
+% Justified text with long Ukrainian words: allow a little extra stretch rather
+% than letting a line run into the margin.
+\emergencystretch=3em
 
 % Set the required paragraph indent and indent the first paragraph.
 \setlength{\parindent}{1.25cm}
