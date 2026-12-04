@@ -1,39 +1,39 @@
 # vntu-report-styles
 
-LaTeX-стилі для звітів ВНТУ за вимогами ДСТУ 3008:2015. Збирати потрібно
-`xelatex` або `lualatex`.
+LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex`
+or `lualatex`.
 
-- `vntu-report.sty` — основний стиль.
-- `oop-report.sty` — псевдонім `vntu-report` для старих документів.
+- `vntu-report.sty` is the main style.
+- `oop-report.sty` is an alias of `vntu-report` for older documents.
 
-## Що задано
+## What it sets
 
-| Вимога | Значення |
+| Requirement | Value |
 | --- | --- |
-| Шрифт тексту | Times New Roman 14 pt (запасні: Liberation Serif, TeX Gyre Termes) |
-| Поля | верхнє й нижнє 20 мм, ліве 30 мм, праве 10 мм |
-| Міжрядковий інтервал | 1,5, вирівнювання за шириною, абзацний відступ 1,25 см |
-| Код | Courier New 12 pt, одинарний інтервал, вирівнювання за лівим краєм |
-| Клітинки таблиць | 12 pt, одинарний інтервал |
-| Підписи | «Рисунок 1.2 – Назва», «Таблиця 1.2 – Назва», «Лістинг 1.2 – Назва» |
-| Переліки | а), б), в) → 1), 2) → «–», кожен рівень зсунуто на 1,25 см |
+| Body font | Times New Roman 14 pt (fallbacks: Liberation Serif, TeX Gyre Termes) |
+| Margins | top and bottom 20 mm, left 30 mm, right 10 mm |
+| Line spacing | 1.5, justified text, paragraph indent 1.25 cm |
+| Code | Courier New 12 pt, single spacing, left-aligned |
+| Table cells | 12 pt, single spacing |
+| Captions | "Рисунок 1.2 – Назва", "Таблиця 1.2 – Назва", "Лістинг 1.2 – Назва" |
+| Lists | а), б), в) → 1), 2) → "–", each level indented a further 1.25 cm |
 
-Літери в переліках — без ґ, є, з, і, ї, й, о, ч, ь, тому після «ж)» іде «и)».
+List letters skip ґ, є, з, і, ї, й, о, ч and ь, so "ж)" is followed by "и)".
 
-## Використання
+## Usage
 
 ```latex
 \documentclass[a4paper]{article}
 \usepackage{vntu-report}
 
 \begin{document}
-\makeOOPtitle{3}{Назва теми}   % або \makeSUBDtitle, або \makeVNTUtitle
+\makeOOPtitle{3}{Topic title}  % or \makeSUBDtitle, or \makeVNTUtitle
 
 \section{Мета роботи}          % 1 Мета роботи
 \subsection{Підрозділ}         % 1.1 Підрозділ
-\section*{ВИСНОВКИ}            % без номера
+\section*{ВИСНОВКИ}            % unnumbered
 
-Опис коду наведено у лістингу~\ref{lst:main}.
+The code is shown in listing~\ref{lst:main}.
 
 \begin{listing}
 \caption{Програмний код функції}\label{lst:main}
@@ -48,17 +48,17 @@ int main() { return 0; }
 \end{figure}
 
 \appendix
-\section{Код програми}         % ДОДАТОК А, рисунки та таблиці — А.1, А.2
+\section{Код програми}         % ДОДАТОК А; figures and tables become А.1, А.2
 \end{document}
 ```
 
-Нумерація розділів автоматична: не пишіть номер у `\section{...}` вручну.
-Рисунки, таблиці, лістинги й формули нумеруються в межах розділу (`1.1`),
-а в додатках — з літерою (`А.1`).
+Sections are numbered automatically, so do not type the number into
+`\section{...}`. Figures, tables, listings and formulas are numbered within a
+section (`1.1`); in appendices they take the appendix letter (`А.1`).
 
-Дані на титульній сторінці змінюються так:
+Title-page details are changed like this:
 
 ```latex
 \studentgroup{2АКІТР-25б}
-\studentname{Ім'я Прізвище}
+\studentname{Name Surname}
 ```
