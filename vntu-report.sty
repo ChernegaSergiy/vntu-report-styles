@@ -136,6 +136,10 @@
 \renewcommand{\cftaftertoctitle}{\hfill\null\par\nopagebreak\noindent\hfill С.\par\nopagebreak}
 \setlength{\cftaftertoctitleskip}{0pt}
 
+% Entries are set in plain type at every level, page numbers included.
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+
 % Lists: the label starts at a paragraph indent, wrapped lines return to the
 % left margin, and each nesting level moves one more indent to the right.
 \setlist{
