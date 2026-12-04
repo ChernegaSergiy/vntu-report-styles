@@ -1,0 +1,248 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{vntu-report}[2026/10/20 VNTU DSTU 3008:2015 Report Style]
+
+% =============================================================================
+%  Спільний пакет оформлення звітів ВНТУ за ДСТУ 3008:2015
+%  Використовується для ООП, СУБД та інших дисциплін.
+% =============================================================================
+
+% --- Шрифти та мова ---
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setmainlanguage{ukrainian}
+\setmainfont{Liberation Serif}
+\setmonofont{Liberation Mono}[Scale=MatchLowercase]
+
+% --- Поля сторінки за ДСТУ (ліве 30мм, праве 10мм, верхнє 20мм, нижнє 20мм) ---
+\RequirePackage{geometry}
+\geometry{
+  a4paper,
+  top=20mm,
+  bottom=20mm,
+  left=30mm,
+  right=10mm,
+  headheight=18pt,
+  headsep=5mm,
+  footskip=10mm
+}
+
+% --- Нумерація сторінок у правому верхньому куті ---
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Полуторний міжрядковий інтервал ---
+\RequirePackage{setspace}
+\setstretch{1.5}
+\raggedbottom
+
+% --- Абзацний відступ 1.25 см ---
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\RequirePackage{indentfirst}
+
+% --- Заголовки: без жирного, центровані/з відступом ---
+\makeatletter
+
+\renewcommand{\section}{\@ifstar{\@reportsection}{\@reportsection}}
+\newcommand{\@reportsection}[1]{%
+  \par
+  \addvspace{12pt}%
+  {\centering\normalfont #1\par\nobreak}%
+  \vspace{6pt}%
+  \@afterindenttrue
+  \setlength{\parindent}{1.25cm}%
+  \@afterheading
+}
+
+\renewcommand{\subsection}{\@ifstar{\@reportsubsection}{\@reportsubsection}}
+\newcommand{\@reportsubsection}[1]{%
+  \par
+  \addvspace{10pt}%
+  {\normalfont\noindent\hspace*{1.25cm}#1\par\nobreak}%
+  \vspace{6pt}%
+  \@afterindenttrue
+  \setlength{\parindent}{1.25cm}%
+  \@afterheading
+}
+
+\renewcommand{\subsubsection}{\@ifstar{\@reportsubsubsection}{\@reportsubsubsection}}
+\newcommand{\@reportsubsubsection}[1]{%
+  \par
+  \addvspace{8pt}%
+  {\normalfont\noindent\hspace*{1.25cm}#1\par\nobreak}%
+  \vspace{4pt}%
+  \@afterindenttrue
+  \setlength{\parindent}{1.25cm}%
+  \@afterheading
+}
+
+\renewcommand{\paragraph}{\@ifstar{\@reportparagraph}{\@reportparagraph}}
+\newcommand{\@reportparagraph}[1]{%
+  \par
+  \addvspace{6pt}%
+  {\normalfont\noindent\hspace*{1.25cm}#1\par\nobreak}%
+  \vspace{3pt}%
+  \@afterindenttrue
+  \setlength{\parindent}{1.25cm}%
+  \@afterheading
+}
+
+% =============================================================================
+% КРИТИЧНИЙ ВИПРАВЛЕННЯ: Гарантований абзацний відступ 1.25 см після
+% будь-яких оточень (verbatim, enumerate, itemize, figure, table тощо)
+% та після \captionof.
+%
+% Проблема 1 — механізм @doendpe в ядрі LaTeX:
+%   Після завершення оточення \@doendpe записує в \everypar код, що
+%   примітивом \lastbox знімає індентний бокс наступного параграфа.
+%   За англомовними правилами текст після оточення вважається
+%   продовженням попереднього абзацу, тому відступ видаляється.
+%   За ДСТУ 3008:2015 кожен параграф має починатися з відступу 1.25 см.
+%
+% Проблема 2 — витік \parindent з \captionof:
+%   Пакет caption.sty під час формування підпису використовує
+%   \@parboxrestore, що скидає \parindent = 0pt.
+%   Це значення витікає назовні, і наступний параграф втрачає відступ.
+%
+% Розв'язання:
+%   1) Нейтралізуємо \@doendpe — він більше не чіпає \everypar.
+%   2) Через хук para/before гарантуємо \parindent >= 1.25cm перед
+%      кожним параграфом (виправляє витік із \captionof).
+% =============================================================================
+
+% Виправлення 1: нейтралізація @doendpe
+\def\@doendpe{\@endpefalse}
+\def\propagate@doendpe{\@endpefalse}
+
+% Виправлення 2: усунення витоку \parindent=0pt з \captionof
+% та синхронізація вертикального відступу з плаваючими блоками figure[H].
+% Використовуємо хук begindocument/end, який гарантовано виконується
+% ПІСЛЯ внутрішніх хуків пакета caption.sty.
+\AddToHook{begindocument/end}{%
+  \let\real@captionof\captionof
+  \def\captionof#1#2{%
+    \par
+    \begingroup
+    \real@captionof{#1}{#2}%
+    \par
+    \endgroup
+    \vspace{17.1pt}%
+    \parindent=1.25cm\relax
+    \@afterindenttrue
+  }%
+}
+
+\makeatother
+
+% --- Списки за ДСТУ ---
+\RequirePackage{enumitem}
+\setlist{
+  leftmargin=1.25cm,
+  itemindent=0pt,
+  topsep=6pt,
+  partopsep=0pt,
+  parsep=0pt,
+  itemsep=0pt
+}
+
+% --- Рисунки та підписи ---
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{float}
+
+% Інтервал до/після рисунка [H] = 1 порожній рядок (~12 pt за ДСТУ)
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+
+\DeclareCaptionLabelSeparator{emdash}{ --- }
+\captionsetup[figure]{
+  name=Рисунок,
+  labelsep=emdash,
+  justification=centering,
+  font=normal,
+  labelfont=normal,
+  skip=6pt,
+  belowskip=0pt
+}
+
+% --- Лістинги коду: моноширинний, одинарний інтервал ---
+\RequirePackage{fancyvrb}
+\RequirePackage{fvextra}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{
+  fontsize=\small,
+  fontfamily=tt,
+  breaklines=true,
+  baselinestretch=1.0
+}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% --- Студентські дані (за замовчуванням Сергій Чернега) ---
+\newcommand{\vntustudentgroup}{2АКІТР-25б}
+\newcommand{\vntustudentname}{Сергій Чернега}
+\newcommand{\studentgroup}[1]{\renewcommand{\vntustudentgroup}{#1}}
+\newcommand{\studentname}[1]{\renewcommand{\vntustudentname}{#1}}
+
+% --- Титульні аркуші кафедр/дисциплін ---
+
+\newcommand{\makeVNTUtitle}[6]{%
+% #1: тип роботи (наприклад, Лабораторна робота або Практична робота)
+% #2: номер роботи
+% #3: дисципліна
+% #4: тема
+% #5: посада перевіряючого
+% #6: прізвище та ініціали перевіряючого
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+Міністерство освіти і науки України\\
+Вінницький національний технічний університет\\
+Факультет інтелектуальних інформаційних технологій та автоматизації\\
+Кафедра комп'ютерних систем управління
+\end{center}
+
+\vfill
+
+\begin{center}
+#1 № #2\\
+з дисципліни «#3»\\
+на тему «#4»
+\end{center}
+
+\vfill
+
+\begin{flushright}
+\begin{minipage}{0.55\textwidth}
+Виконав ст. гр. \vntustudentgroup\\
+\vntustudentname\\
+Перевірив #5\\
+#6
+\end{minipage}
+\end{flushright}
+
+\vfill
+
+\begin{center}
+м. Вінниця --- 2026 рік
+\end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\setlength{\parindent}{1.25cm}
+}
+
+% Швидкі команди для конкретних дисциплін
+\newcommand{\makeOOPtitle}[2]{%
+  \makeVNTUtitle{Практична робота}{#1}{Об'єктно-орієнтоване програмування}{#2}{ст. викл. каф. КСУ}{Богдан Білецький}%
+}
+
+\newcommand{\makeSUBDtitle}[2]{%
+  \makeVNTUtitle{Лабораторна робота}{#1}{Системи управління базами даних}{#2}{ас. каф. КСУ}{Фредерік Гуральник}%
+}
+
+\endinput
