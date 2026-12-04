@@ -1,47 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{oop-report}[2026/10/20 Strict DSTU 3008:2015 Report Style for OOP based on vntu-report]
+\ProvidesPackage{oop-report}[2026/12/04 OOP report style (alias of vntu-report)]
 
-% Load the shared VNTU report layout and title-page commands.
+% Kept so that existing documents keep compiling. vntu-report already
+% provides \makeOOPtitle, so there is nothing to add here.
 \RequirePackage{vntu-report}
-
-% Create the OOP practical-work title page.
-\renewcommand{\makeOOPtitle}[2]{%
-\begin{titlepage}
-\thispagestyle{empty}
-\begin{center}
-Міністерство освіти і науки України\\
-Вінницький національний технічний університет\\
-Факультет інтелектуальних інформаційних технологій та автоматизації\\
-Кафедра комп'ютерних систем управління
-\end{center}
-
-\vfill
-
-\begin{center}
-Практична робота № #1\\
-з дисципліни «Об'єктно-орієнтоване програмування»\\
-на тему «#2»
-\end{center}
-
-\vfill
-
-\begin{flushright}
-\begin{minipage}{0.55\textwidth}
-Виконав ст. гр. 2АКІТР-25б\\
-Сергій Чернега\\
-Перевірив ст. викл. каф. КСУ\\
-Богдан Білецький
-\end{minipage}
-\end{flushright}
-
-\vfill
-
-\begin{center}
-м. Вінниця --- 2026 рік
-\end{center}
-\end{titlepage}
-\setcounter{page}{2}
-\setlength{\parindent}{1.25cm}
-}
 
 \endinput
