@@ -1,7 +1,6 @@
 # vntu-report-styles
 
-LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex`
-or `lualatex`.
+LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex` or `lualatex`.
 
 ## What it sets
 
@@ -20,10 +19,7 @@ List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `�
 
 ## Example
 
-[`examples/sorting-lab`](examples/sorting-lab) is a complete lab report set with
-this style: title page, table of contents, numbered sections, a list, a figure,
-a formula, a table, listings and an appendix. The built PDF is
-[`main.pdf`](examples/sorting-lab/main.pdf).
+[`examples/sorting-lab`](examples/sorting-lab) is a complete lab report set with this style: title page, table of contents, numbered sections, a list, a figure, a formula, a table, listings and an appendix. The built PDF is [`main.pdf`](examples/sorting-lab/main.pdf).
 
 | Title page | Table of contents |
 | --- | --- |
@@ -31,9 +27,7 @@ a formula, a table, listings and an appendix. The built PDF is
 | **Text, list, figure and formula** | **Table, listings and appendix** |
 | <img src="docs/images/text.png" alt="Page with headings, a list, a figure and a formula" width="380"> | <img src="docs/images/code.png" alt="Page with a listing, a table, the conclusions and an appendix" width="380"> |
 
-`make screenshots` rebuilds the PDF and the images; it needs `xelatex`,
-`latexmk` and `pdftoppm`. The images here were built with the Liberation Serif
-fallback, so they match the layout of Times New Roman but not its glyph shapes.
+`make screenshots` rebuilds the PDF and the images; it needs `xelatex`, `latexmk` and `pdftoppm`. The images here were built with the Liberation Serif fallback, so they match the layout of Times New Roman but not its glyph shapes.
 
 ## Usage
 
@@ -67,20 +61,15 @@ int main() { return 0; }
 \end{document}
 ```
 
-For a department method that requires a separate divider before the appendices,
-enable the optional centered `ДОДАТКИ` page:
+For a department method that requires a separate divider before the appendices, enable the optional centered `ДОДАТКИ` page:
 
 ```latex
 \usepackage[appendix-divider]{vntu-report}
 ```
 
-By default, neither a divider page nor appendix grouping is added to the table
-of contents. This option adds the page and the grouping together; it does not
-change page breaks between individual appendices.
+By default, neither a divider page nor appendix grouping is added to the table of contents. This option adds the page and the grouping together; it does not change page breaks between individual appendices.
 
-Sections are numbered automatically, so do not type the number into
-`\section{...}`. Figures, tables, listings and formulas are numbered within a
-section (`1.1`); in appendices they take the appendix letter (`А.1`).
+Sections are numbered automatically, so do not type the number into `\section{...}`. Figures, tables, listings and formulas are numbered within a section (`1.1`); in appendices they take the appendix letter (`А.1`).
 
 Title-page details are changed like this:
 
@@ -91,9 +80,7 @@ Title-page details are changed like this:
 
 ## Table of contents
 
-`\tableofcontents` lists numbered sections, subsections and points. Unnumbered
-structural elements are added with `\structsection`; the optional argument is
-the entry text, since the standard sets entries in sentence case:
+`\tableofcontents` lists numbered sections, subsections and points. Unnumbered structural elements are added with `\structsection`; the optional argument is the entry text, since the standard sets entries in sentence case:
 
 ```latex
 \tableofcontents
