@@ -149,11 +149,12 @@
 % Every level leads to its page number with dots, as in the standard's example.
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 
-% All levels start at the left margin; the number column widens with depth, and
-% wrapped lines hang under the title.
+% Indent each TOC level by 1.5em; wrapped lines hang under the title.
 \setlength{\cftsecindent}{0pt}
-\setlength{\cftsubsecindent}{0pt}
-\setlength{\cftsubsubsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.5em}
+\setlength{\cftsubsubsecindent}{3em}
+\setlength{\cftparaindent}{4.5em}
+\setlength{\cftsubparaindent}{6em}
 \setlength{\cftsecnumwidth}{2em}
 \setlength{\cftsubsecnumwidth}{2.5em}
 \setlength{\cftsubsubsecnumwidth}{3.5em}
