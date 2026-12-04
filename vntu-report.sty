@@ -125,7 +125,10 @@
   \titleformat{\section}[display]{\centering\normalfont}%
     {\MakeUppercase{Додаток}~\thesection}{0pt}{}%
   \titlespacing{\section}{0pt}{12pt}{6pt}%
-  \addtocontents{toc}{\protect\vntutocappendixgroup}%
+  \addtocontents{toc}{\protect\vntutocappendix}%
+  \ifvntureportappendixdivider
+    \addtocontents{toc}{\protect\vntutocappendixgroup}%
+  \fi
 }
 \makeatother
 
@@ -173,13 +176,16 @@
 \setlength{\cftsubsecnumwidth}{2.5em}
 \setlength{\cftsubsubsecnumwidth}{3.5em}
 
-% Group appendix entries under one unnumbered "Додатки" row in the TOC.
+% Label appendix entries; optionally group them under "Додатки" in the TOC.
+\newcommand*{\vntutocappendix}{%
+  \setlength{\cftsecindent}{0pt}%
+  \renewcommand{\cftsecpresnum}{Додаток~}%
+  \settowidth{\cftsecnumwidth}{Додаток~Щ\hspace{0.5em}}%
+}
 \newcommand*{\vntutocappendixgroup}{%
   \par
   \noindent\normalfont\hbox to \linewidth{Додатки\hfil}\par
   \setlength{\cftsecindent}{1.5em}%
-  \renewcommand{\cftsecpresnum}{Додаток~}%
-  \settowidth{\cftsecnumwidth}{Додаток~Щ\hspace{0.5em}}%
 }
 
 % Unnumbered structural elements (ВСТУП, ВИСНОВКИ, ...) are listed in the table
