@@ -132,9 +132,9 @@
 % section headings.
 \gappto\captionsukrainian{\renewcommand{\contentsname}{ЗМІСТ}}
 \renewcommand{\cfttoctitlefont}{\hfill\normalfont\normalsize}
-\renewcommand{\cftaftertoctitle}{\hfill}
 \setlength{\cftbeforetoctitleskip}{0pt}
-\setlength{\cftaftertoctitleskip}{12pt}
+\renewcommand{\cftaftertoctitle}{\hfill\null\par\nopagebreak\noindent\hfill С.\par\nopagebreak}
+\setlength{\cftaftertoctitleskip}{0pt}
 
 % Lists: the label starts at a paragraph indent, wrapped lines return to the
 % left margin, and each nesting level moves one more indent to the right.
