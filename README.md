@@ -14,7 +14,7 @@ or `lualatex`.
 | Table cells | 12 pt, single spacing |
 | Captions | `Рисунок 1.2 – Назва`, `Таблиця 1.2 – Назва`, `Лістинг 1.2 – Назва` |
 | Lists | `а)`, `б)`, `в)` → `1)`, `2)` → `–`, each level indented a further `1.25 cm` |
-| Table of contents | Centred `ЗМІСТ`, plain entries with dot leaders, appendices grouped under `Додатки` |
+| Table of contents | Centred `ЗМІСТ`, plain entries with dot leaders; appendix grouping is optional |
 
 List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `ж)` is followed by `и)`.
 
@@ -74,8 +74,9 @@ enable the optional centered `ДОДАТКИ` page:
 \usepackage[appendix-divider]{vntu-report}
 ```
 
-By default, no divider page is added. This option adds one page before the
-appendices; it does not change page breaks between individual appendices.
+By default, neither a divider page nor appendix grouping is added to the table
+of contents. This option adds the page and the grouping together; it does not
+change page breaks between individual appendices.
 
 Sections are numbered automatically, so do not type the number into
 `\section{...}`. Figures, tables, listings and formulas are numbered within a
