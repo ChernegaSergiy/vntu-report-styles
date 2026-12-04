@@ -18,6 +18,23 @@ or `lualatex`.
 
 List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `ж)` is followed by `и)`.
 
+## Example
+
+[`examples/sorting-lab`](examples/sorting-lab) is a complete lab report set with
+this style: title page, table of contents, numbered sections, a list, a figure,
+a formula, a table, listings and an appendix. The built PDF is
+[`main.pdf`](examples/sorting-lab/main.pdf).
+
+| Title page | Table of contents |
+| --- | --- |
+| <img src="docs/images/title.png" alt="Title page of the example report" width="380"> | <img src="docs/images/contents.png" alt="Table of contents of the example report" width="380"> |
+| **Text, list, figure and formula** | **Table, listings and appendix** |
+| <img src="docs/images/text.png" alt="Page with headings, a list, a figure and a formula" width="380"> | <img src="docs/images/code.png" alt="Page with a listing, a table, the conclusions and an appendix" width="380"> |
+
+`make screenshots` rebuilds the PDF and the images; it needs `xelatex`,
+`latexmk` and `pdftoppm`. The images here were built with the Liberation Serif
+fallback, so they match the layout of Times New Roman but not its glyph shapes.
+
 ## Usage
 
 ```latex
