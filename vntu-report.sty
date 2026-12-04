@@ -49,6 +49,8 @@
 \newcommand{\@reportsection}[1]{%
   \par
   \addvspace{12pt}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
   {\centering\normalfont #1\par\nobreak}%
   \vspace{6pt}%
   \@afterindenttrue
@@ -89,35 +91,9 @@
   \@afterheading
 }
 
-% Preserve the required paragraph indent after environments and captions.
-%
-% LaTeX removes indentation after an environment through \@doendpe. The
-% caption package also resets \parindent while formatting \captionof. Both
-% behaviors conflict with the 1.25 cm indent required by DSTU 3008:2015.
-%
-% Disable the environment-end adjustment so the next paragraph keeps its indent.
-\def\@doendpe{\@endpefalse}
-\def\propagate@doendpe{\@endpefalse}
-
-% Restore indentation after \captionof. This hook runs after the caption
-% package has registered its own hooks.
-\AddToHook{begindocument/end}{%
-  \let\real@captionof\captionof
-  \def\captionof#1#2{%
-    \par
-    \begingroup
-    \real@captionof{#1}{#2}%
-    \par
-    \endgroup
-    \vspace{17.1pt}%
-    \parindent=1.25cm\relax
-    \@afterindenttrue
-  }%
-}
-
 \makeatother
 
-% Set list indentation and vertical spacing.
+% Use the prescribed list markers and keep list paragraphs compact.
 \RequirePackage{enumitem}
 \setlist{
   leftmargin=1.25cm,
@@ -127,16 +103,16 @@
   parsep=0pt,
   itemsep=0pt
 }
+\setlist[itemize]{label=\textendash}
 
-% Center figure captions and use the report's label separator.
+% Configure illustrations and tables.
 \RequirePackage{graphicx}
 \RequirePackage{caption}
 \RequirePackage{float}
 
-% Keep spacing around [H] figures consistent with the document text.
-\setlength{\intextsep}{12pt plus 2pt minus 2pt}
-\setlength{\floatsep}{12pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{\baselineskip}
+\setlength{\floatsep}{\baselineskip}
+\setlength{\textfloatsep}{\baselineskip}
 
 \DeclareCaptionLabelSeparator{emdash}{ --- }
 \captionsetup[figure]{
@@ -145,18 +121,38 @@
   justification=centering,
   font=normal,
   labelfont=normal,
-  skip=6pt,
+  skip=\baselineskip,
   belowskip=0pt
 }
+\captionsetup[table]{
+  name=Таблиця,
+  labelsep=emdash,
+  justification=raggedright,
+  singlelinecheck=false,
+  position=top,
+  font=normal,
+  labelfont=normal,
+  skip=\baselineskip
+}
+\AddToHook{env/table/begin}{\centering}
+\AddToHook{env/tabular/begin}{%
+  \setstretch{1}\fontsize{12pt}{12pt}\selectfont
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+}
+\AddToHook{env/tabular*/begin}{%
+  \setstretch{1}\fontsize{12pt}{12pt}\selectfont
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+}
 
-% Typeset code in a smaller monospaced font with single line spacing.
+% Typeset code at 12 pt with single spacing and a blank line around the block.
 \RequirePackage{fancyvrb}
 \RequirePackage{fvextra}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{
-  fontsize=\small,
+  fontsize=\fontsize{12pt}{12pt}\selectfont,
   fontfamily=tt,
   breaklines=true,
-  baselinestretch=1.0
+  baselinestretch=1.0,
+  listparameters=\setlength{\topsep}{\baselineskip}
 }
 
 \providecommand{\tightlist}{%
