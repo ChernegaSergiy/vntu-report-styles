@@ -111,6 +111,7 @@
   \titleformat{\section}[display]{\centering\normalfont}%
     {\MakeUppercase{Додаток}~\thesection}{0pt}{}%
   \titlespacing{\section}{0pt}{12pt}{6pt}%
+  \addtocontents{toc}{\protect\vntutocappendix}%
 }
 \makeatother
 
@@ -151,6 +152,13 @@
 \setlength{\cftsecnumwidth}{2em}
 \setlength{\cftsubsecnumwidth}{2.5em}
 \setlength{\cftsubsubsecnumwidth}{3.5em}
+
+% \appendix leaves a marker in the table of contents: the entries after it read
+% "Додаток А Назва", as in the standard's example.
+\newcommand*{\vntutocappendix}{%
+  \renewcommand{\cftsecpresnum}{Додаток~}%
+  \settowidth{\cftsecnumwidth}{Додаток~Щ\hspace{0.5em}}%
+}
 
 % Unnumbered structural elements (ВСТУП, ВИСНОВКИ, ...) are listed in the table
 % of contents too. The optional argument is the entry text when it differs from
