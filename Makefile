@@ -22,4 +22,4 @@ screenshots: $(EXAMPLE)/main.pdf
 	pdftoppm -r 90 -png -singlefile -f 4 -l 4 $< $(IMAGES)/code
 
 clean:
-	cd $(EXAMPLE) && latexmk -C
+	cd $(EXAMPLE) && latexmk -c
