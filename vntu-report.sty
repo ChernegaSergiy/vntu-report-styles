@@ -2,18 +2,18 @@
 \ProvidesPackage{vntu-report}[2026/10/20 VNTU DSTU 3008:2015 Report Style]
 
 % =============================================================================
-%  Спільний пакет оформлення звітів ВНТУ за ДСТУ 3008:2015
-%  Використовується для ООП, СУБД та інших дисциплін.
+%  Shared VNTU report style package compliant with DSTU 3008:2015.
+%  Used for OOP, database systems, and other disciplines.
 % =============================================================================
 
-% --- Шрифти та мова ---
+% --- Fonts and language ---
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
 \setmainlanguage{ukrainian}
 \setmainfont{Liberation Serif}
 \setmonofont{Liberation Mono}[Scale=MatchLowercase]
 
-% --- Поля сторінки за ДСТУ (ліве 30мм, праве 10мм, верхнє 20мм, нижнє 20мм) ---
+% --- DSTU page margins (left 30 mm, right 10 mm, top 20 mm, bottom 20 mm) ---
 \RequirePackage{geometry}
 \geometry{
   a4paper,
@@ -26,7 +26,7 @@
   footskip=10mm
 }
 
-% --- Нумерація сторінок у правому верхньому куті ---
+% --- Page numbering in the upper-right corner ---
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -34,17 +34,17 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% --- Полуторний міжрядковий інтервал ---
+% --- One-and-a-half line spacing ---
 \RequirePackage{setspace}
 \setstretch{1.5}
 \raggedbottom
 
-% --- Абзацний відступ 1.25 см ---
+% --- Paragraph indentation: 1.25 cm ---
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 \RequirePackage{indentfirst}
 
-% --- Заголовки: без жирного, центровані/з відступом ---
+% --- Headings: unbolded, centered or indented ---
 \makeatletter
 
 \renewcommand{\section}{\@ifstar{\@reportsection}{\@reportsection}}
@@ -92,36 +92,35 @@
 }
 
 % =============================================================================
-% КРИТИЧНИЙ ВИПРАВЛЕННЯ: Гарантований абзацний відступ 1.25 см після
-% будь-яких оточень (verbatim, enumerate, itemize, figure, table тощо)
-% та після \captionof.
+% CRITICAL FIX: Ensure 1.25 cm paragraph indentation after any
+% environment (verbatim, enumerate, itemize, figure, table, etc.)
+% and after \captionof.
 %
-% Проблема 1 — механізм @doendpe в ядрі LaTeX:
-%   Після завершення оточення \@doendpe записує в \everypar код, що
-%   примітивом \lastbox знімає індентний бокс наступного параграфа.
-%   За англомовними правилами текст після оточення вважається
-%   продовженням попереднього абзацу, тому відступ видаляється.
-%   За ДСТУ 3008:2015 кожен параграф має починатися з відступу 1.25 см.
+% Problem 1 — the LaTeX kernel's @doendpe mechanism:
+%   When an environment ends, \@doendpe adds code to \everypar that
+%   removes the next paragraph's indentation box using \lastbox.
+%   LaTeX treats text after an environment as a continuation of the
+%   previous paragraph, so the indentation is removed.
+%   DSTU 3008:2015 requires each paragraph to start with a 1.25 cm indent.
 %
-% Проблема 2 — витік \parindent з \captionof:
-%   Пакет caption.sty під час формування підпису використовує
-%   \@parboxrestore, що скидає \parindent = 0pt.
-%   Це значення витікає назовні, і наступний параграф втрачає відступ.
+% Problem 2 — \parindent leaking from \captionof:
+%   The caption.sty package uses \@parboxrestore while building a caption,
+%   which resets \parindent to 0pt.
+%   This value leaks out, so the next paragraph loses its indentation.
 %
-% Розв'язання:
-%   1) Нейтралізуємо \@doendpe — він більше не чіпає \everypar.
-%   2) Через хук para/before гарантуємо \parindent >= 1.25cm перед
-%      кожним параграфом (виправляє витік із \captionof).
+% Solution:
+%   1) Disable \@doendpe so it no longer modifies \everypar.
+%   2) Use the para/before hook to enforce \parindent >= 1.25cm before
+%      each paragraph (fixing the \captionof leak).
 % =============================================================================
 
-% Виправлення 1: нейтралізація @doendpe
+% Fix 1: Disable @doendpe.
 \def\@doendpe{\@endpefalse}
 \def\propagate@doendpe{\@endpefalse}
 
-% Виправлення 2: усунення витоку \parindent=0pt з \captionof
-% та синхронізація вертикального відступу з плаваючими блоками figure[H].
-% Використовуємо хук begindocument/end, який гарантовано виконується
-% ПІСЛЯ внутрішніх хуків пакета caption.sty.
+% Fix 2: Prevent \parindent=0pt from leaking out of \captionof and
+% synchronize vertical spacing with figure[H] floats.
+% The begindocument/end hook runs after caption.sty's internal hooks.
 \AddToHook{begindocument/end}{%
   \let\real@captionof\captionof
   \def\captionof#1#2{%
@@ -138,7 +137,7 @@
 
 \makeatother
 
-% --- Списки за ДСТУ ---
+% --- Lists under DSTU ---
 \RequirePackage{enumitem}
 \setlist{
   leftmargin=1.25cm,
@@ -149,12 +148,12 @@
   itemsep=0pt
 }
 
-% --- Рисунки та підписи ---
+% --- Figures and captions ---
 \RequirePackage{graphicx}
 \RequirePackage{caption}
 \RequirePackage{float}
 
-% Інтервал до/після рисунка [H] = 1 порожній рядок (~12 pt за ДСТУ)
+% Spacing before/after [H] figures equals one blank line (~12 pt under DSTU).
 \setlength{\intextsep}{12pt plus 2pt minus 2pt}
 \setlength{\floatsep}{12pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
@@ -170,7 +169,7 @@
   belowskip=0pt
 }
 
-% --- Лістинги коду: моноширинний, одинарний інтервал ---
+% --- Code listings: monospaced, single-spaced ---
 \RequirePackage{fancyvrb}
 \RequirePackage{fvextra}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{
@@ -183,21 +182,21 @@
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
-% --- Студентські дані (за замовчуванням Сергій Чернега) ---
+% --- Student details (defaults: Serhii Cherneha) ---
 \newcommand{\vntustudentgroup}{2АКІТР-25б}
 \newcommand{\vntustudentname}{Сергій Чернега}
 \newcommand{\studentgroup}[1]{\renewcommand{\vntustudentgroup}{#1}}
 \newcommand{\studentname}[1]{\renewcommand{\vntustudentname}{#1}}
 
-% --- Титульні аркуші кафедр/дисциплін ---
+% --- Department and discipline title pages ---
 
 \newcommand{\makeVNTUtitle}[6]{%
-% #1: тип роботи (наприклад, Лабораторна робота або Практична робота)
-% #2: номер роботи
-% #3: дисципліна
-% #4: тема
-% #5: посада перевіряючого
-% #6: прізвище та ініціали перевіряючого
+% #1: assignment type (for example, lab or practical assignment)
+% #2: assignment number
+% #3: discipline
+% #4: topic
+% #5: reviewer role
+% #6: reviewer's surname and initials
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{center}
@@ -236,7 +235,7 @@
 \setlength{\parindent}{1.25cm}
 }
 
-% Швидкі команди для конкретних дисциплін
+% Convenience commands for specific disciplines.
 \newcommand{\makeOOPtitle}[2]{%
   \makeVNTUtitle{Практична робота}{#1}{Об'єктно-орієнтоване програмування}{#2}{ст. викл. каф. КСУ}{Богдан Білецький}%
 }
