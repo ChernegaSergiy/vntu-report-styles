@@ -1,7 +1,7 @@
 \documentclass[a4paper]{article}
 \usepackage{vntu-report}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc}
 
 \studentgroup{2АКІТР-25б}
 \studentname{Ім'я Прізвище}
@@ -41,24 +41,33 @@
   \end{enumerate}
 \end{enumerate}
 
-Схему алгоритму показано на рисунку~\ref{fig:scheme}.
+Логіку одного проходу алгоритму показано на рисунку~\ref{fig:scheme}.
 
 \begin{figure}[H]
 \begin{tikzpicture}[
-    node distance=7mm,
-    box/.style={draw, rounded corners=2pt, minimum width=34mm, minimum height=8mm,
-      font=\small, align=center},
+    node distance=4mm and 16mm,
+    terminal/.style={draw, rounded rectangle, minimum width=28mm, minimum height=6mm,
+      font=\footnotesize, align=center},
+    process/.style={draw, minimum width=34mm, minimum height=7mm,
+      font=\footnotesize, align=center},
+    decision/.style={draw, diamond, aspect=2.2, text width=20mm, inner sep=1pt,
+      font=\footnotesize, align=center},
     arr/.style={-{Stealth[length=2mm]}}]
-  \node[box] (a) {Початок проходу};
-  \node[box, below=of a] (b) {Порівняння $a_i$ і $a_{i+1}$};
-  \node[box, below=of b] (c) {Обмін елементів};
-  \node[box, right=14mm of b] (d) {Кінець масиву?};
-  \draw[arr] (a) -- (b);
-  \draw[arr] (b) -- (c);
-  \draw[arr] (b) -- (d);
-  \draw[arr] (c.east) -| (d.south);
+  \node[terminal] (start) {Початок проходу};
+  \node[decision, below=of start] (compare) {$a_i > a_{i+1}$?};
+  \node[process, below left=5mm and 18mm of compare] (swap) {Обмін елементів};
+  \node[process, below=10mm of compare] (increment) {$i \gets i+1$};
+  \node[decision, below=of increment] (endcheck) {$i = n-1$?};
+  \node[terminal, below=of endcheck] (finish) {Кінець проходу};
+  \draw[arr] (start) -- (compare);
+  \draw[arr] (compare.west) -| node[pos=0.25, above]{Так} (swap.north);
+  \draw[arr] (compare.south) -- node[right]{Ні} (increment.north);
+  \draw[arr] (swap.south) |- (increment.west);
+  \draw[arr] (increment) -- (endcheck);
+  \draw[arr] (endcheck) -- node[right]{Так} (finish);
+  \draw[arr] (endcheck.east) -- ++(18mm,0) |- node[pos=0.25, right]{Ні} (compare.east);
 \end{tikzpicture}
-\caption{Схема сортування обміном}\label{fig:scheme}
+\caption{Один прохід сортування обміном}\label{fig:scheme}
 \end{figure}
 
 \subsection{Оцінка складності}
