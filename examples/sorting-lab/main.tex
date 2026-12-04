@@ -1,0 +1,125 @@
+\documentclass[a4paper]{article}
+\usepackage{vntu-report}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\studentgroup{2АКІТР-25б}
+\studentname{Ім'я Прізвище}
+
+\begin{document}
+
+\makeVNTUtitle{Лабораторна робота}{1}{Алгоритми та структури даних}%
+  {Дослідження алгоритмів сортування}{доц. каф. КСУ}{Ім'я Прізвище}
+
+\tableofcontents
+\newpage
+
+\structsection[Вступ]{ВСТУП}
+
+У роботі порівнюються прості алгоритми сортування масиву за кількістю
+порівнянь і обмінів. Результати наведено в таблиці~\ref{tab:results}, а код
+основної функції в лістингу~\ref{lst:bubble}.
+
+\section{Мета роботи}
+
+Дослідити поведінку алгоритмів сортування на масивах різного розміру та
+визначити, у яких випадках кожен із них доцільно застосовувати.
+
+\section{Теоретичні відомості}
+
+\subsection{Сортування обміном}
+
+Алгоритм послідовно порівнює сусідні елементи й міняє їх місцями, доки масив
+не буде впорядковано. Робота алгоритму складається з таких кроків:
+
+\begin{enumerate}
+  \item порівняння двох сусідніх елементів;
+  \item обмін елементів, якщо їх порядок неправильний:
+  \begin{enumerate}
+    \item повторення проходу, доки відбуваються обміни;
+    \item завершення, коли обмінів не було.
+  \end{enumerate}
+\end{enumerate}
+
+Схему алгоритму показано на рисунку~\ref{fig:scheme}.
+
+\begin{figure}[H]
+\begin{tikzpicture}[
+    node distance=7mm,
+    box/.style={draw, rounded corners=2pt, minimum width=34mm, minimum height=8mm,
+      font=\small, align=center},
+    arr/.style={-{Stealth[length=2mm]}}]
+  \node[box] (a) {Початок проходу};
+  \node[box, below=of a] (b) {Порівняння $a_i$ і $a_{i+1}$};
+  \node[box, below=of b] (c) {Обмін елементів};
+  \node[box, right=14mm of b] (d) {Кінець масиву?};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr] (b) -- (d);
+  \draw[arr] (c.east) -| (d.south);
+\end{tikzpicture}
+\caption{Схема сортування обміном}\label{fig:scheme}
+\end{figure}
+
+\subsection{Оцінка складності}
+
+Кількість порівнянь у найгіршому випадку становить
+\begin{equation}
+  C(n) = \frac{n(n-1)}{2}.
+\end{equation}
+
+\section{Хід роботи}
+
+Функцію сортування наведено в лістингу~\ref{lst:bubble}.
+
+\begin{listing}
+\caption{Сортування обміном}\label{lst:bubble}
+\begin{verbatim}
+void bubble_sort(int *a, int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - i - 1; j++)
+            if (a[j] > a[j + 1]) {
+                int t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+}
+\end{verbatim}
+\end{listing}
+
+\begin{table}[H]
+\caption{Результати вимірювань}\label{tab:results}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+Розмір масиву & Порівнянь & Обмінів \\
+\hline
+100 & 4950 & 2467 \\
+\hline
+1000 & 499500 & 249312 \\
+\hline
+10000 & 49995000 & 24987011 \\
+\hline
+\end{tabular}
+\end{table}
+
+\structsection[Висновки]{ВИСНОВКИ}
+
+Сортування обміном просте в реалізації, але його складність зростає
+квадратично, тому для великих масивів воно не підходить.
+
+\appendix
+\section{Код програми}
+
+\begin{listing}
+\caption{Допоміжна функція перевірки}\label{lst:check}
+\begin{verbatim}
+int is_sorted(const int *a, int n) {
+    for (int i = 1; i < n; i++)
+        if (a[i - 1] > a[i]) return 0;
+    return 1;
+}
+\end{verbatim}
+\end{listing}
+
+\end{document}
