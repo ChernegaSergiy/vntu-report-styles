@@ -4,12 +4,30 @@
 % Shared VNTU report layout for OOP, database systems, and other disciplines.
 % Formatting follows DSTU 3008:2015.
 
-% Set the document language and report fonts.
+% Set the document language.
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
 \setmainlanguage{ukrainian}
-\setmainfont{Liberation Serif}
-\setmonofont{Liberation Mono}[Scale=MatchLowercase]
+
+% Use Times New Roman and fall back to metric-compatible clones when it is
+% not installed (Linux, Overleaf).
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\IfFontExistsTF{Liberation Serif}
+    {\setmainfont{Liberation Serif}}
+    {\setmainfont{TeX Gyre Termes}}}
+
+% Use Courier New for code and fall back to its metric-compatible clones.
+\IfFontExistsTF{Courier New}
+  {\setmonofont{Courier New}[Scale=MatchLowercase]}
+  {\IfFontExistsTF{Liberation Mono}
+    {\setmonofont{Liberation Mono}[Scale=MatchLowercase]}
+    {\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]}}
+
+% The standard requires 14 pt body text whatever the document class says.
+\makeatletter
+\renewcommand{\normalsize}{\@setfontsize\normalsize{14pt}{16.1pt}}
+\makeatother
 
 % Apply the required page margins and reserve space for headers and footers.
 \RequirePackage{geometry}
@@ -28,7 +46,7 @@
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[R]{\thepage}
+\fancyhead[R]{\normalfont\normalsize\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
