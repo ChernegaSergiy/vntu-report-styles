@@ -14,7 +14,7 @@ or `lualatex`.
 | Table cells | 12 pt, single spacing |
 | Captions | `Рисунок 1.2 – Назва`, `Таблиця 1.2 – Назва`, `Лістинг 1.2 – Назва` |
 | Lists | `а)`, `б)`, `в)` → `1)`, `2)` → `–`, each level indented a further `1.25 cm` |
-| Table of contents | Centred `ЗМІСТ`, plain entries with dot leaders, appendices as `Додаток А Назва` |
+| Table of contents | Centred `ЗМІСТ`, plain entries with dot leaders, appendices grouped under `Додатки` |
 
 List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `ж)` is followed by `и)`.
 
