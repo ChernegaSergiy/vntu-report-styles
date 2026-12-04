@@ -21,12 +21,23 @@
     {\setmainfont{Liberation Serif}}
     {\setmainfont{TeX Gyre Termes}}}
 
+% Polyglossia needs explicit fonts for Cyrillic; some installed Times New Roman
+% and Courier New faces do not advertise Cyrillic coverage.
+\IfFontExistsTF{Liberation Serif}
+  {\newfontfamily\cyrillicfont{Liberation Serif}}
+  {\newfontfamily\cyrillicfont{TeX Gyre Termes}}
+
 % Use Courier New for code and fall back to its metric-compatible clones.
 \IfFontExistsTF{Courier New}
   {\setmonofont{Courier New}[Scale=MatchLowercase]}
   {\IfFontExistsTF{Liberation Mono}
     {\setmonofont{Liberation Mono}[Scale=MatchLowercase]}
     {\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]}}
+
+% Provide the same Cyrillic fallback for monospace text such as code labels.
+\IfFontExistsTF{Liberation Mono}
+  {\newfontfamily\cyrillicfonttt{Liberation Mono}[Scale=MatchLowercase]}
+  {\newfontfamily\cyrillicfonttt{TeX Gyre Cursor}[Scale=MatchLowercase]}
 
 % The standard requires 14 pt body text whatever the document class says.
 \makeatletter
