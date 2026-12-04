@@ -14,6 +14,7 @@ or `lualatex`.
 | Table cells | 12 pt, single spacing |
 | Captions | `Рисунок 1.2 – Назва`, `Таблиця 1.2 – Назва`, `Лістинг 1.2 – Назва` |
 | Lists | `а)`, `б)`, `в)` → `1)`, `2)` → `–`, each level indented a further `1.25 cm` |
+| Table of contents | Centred `ЗМІСТ`, plain entries with dot leaders, appendices as `Додаток А Назва` |
 
 List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `ж)` is followed by `и)`.
 
@@ -58,4 +59,19 @@ Title-page details are changed like this:
 ```latex
 \studentgroup{2АКІТР-25б}
 \studentname{Name Surname}
+```
+
+## Table of contents
+
+`\tableofcontents` lists numbered sections, subsections and points. Unnumbered
+structural elements are added with `\structsection`; the optional argument is
+the entry text, since the standard sets entries in sentence case:
+
+```latex
+\tableofcontents
+\newpage
+
+\structsection[Вступ]{ВСТУП}
+\section{Мета роботи}
+\structsection[Висновки]{ВИСНОВКИ}
 ```
