@@ -92,3 +92,7 @@ the entry text, since the standard sets entries in sentence case:
 \section{Мета роботи}
 \structsection[Висновки]{ВИСНОВКИ}
 ```
+
+## License
+
+This project is licensed under the CSSM Unlimited License v2.0 (CSSM-ULv2). See the [LICENSE](LICENSE) file for details.
