@@ -3,8 +3,6 @@
 LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex`
 or `lualatex`.
 
-- `vntu-report.sty` is the main style.
-- `oop-report.sty` is an alias of `vntu-report` for older documents.
 
 ## What it sets
 
