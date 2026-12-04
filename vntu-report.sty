@@ -1,6 +1,10 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{vntu-report}[2026/12/04 VNTU DSTU 3008:2015 Report Style]
 
+\newif\ifvntureportappendixdivider
+\DeclareOption{appendix-divider}{\vntureportappendixdividertrue}
+\ProcessOptions\relax
+
 % Shared VNTU report layout for OOP, database systems, and other disciplines.
 % Formatting follows DSTU 3008:2015.
 
@@ -105,6 +109,16 @@
 \newcommand*{\vntuAlph}[1]{\expandafter\MakeUppercase\expandafter{\vntualph{#1}}}
 \renewcommand{\appendix}{%
   \par
+  \ifvntureportappendixdivider
+    \clearpage
+    \thispagestyle{empty}%
+    \null\vfill
+    \begin{center}
+      \normalfont\normalsize ДОДАТКИ
+    \end{center}
+    \vfill\null
+    \clearpage
+  \fi
   \setcounter{section}{0}%
   \setcounter{subsection}{0}%
   \renewcommand{\thesection}{\vntuAlph{section}}%
