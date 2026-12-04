@@ -124,6 +124,10 @@
 \renewcommand{\thetable}{\ifnum\value{section}>0 \thesection.\fi\arabic{table}}
 \renewcommand{\theequation}{\ifnum\value{section}>0 \thesection.\fi\arabic{equation}}
 
+% Table of contents: tocloft controls the heading, entries and leaders.
+\RequirePackage{tocloft}
+\tocloftpagestyle{fancy}
+
 % Lists: the label starts at a paragraph indent, wrapped lines return to the
 % left margin, and each nesting level moves one more indent to the right.
 \setlist{
