@@ -15,7 +15,7 @@ LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex` o
 | Table cells | 12 pt, single spacing |
 | Captions | `Рисунок 1.2 – Назва`, `Таблиця 1.2 – Назва`, `Лістинг 1.2 – Назва` |
 | Lists | `а)`, `б)`, `в)` → `1)`, `2)` → `–`, each level indented a further `1.25 cm` |
-| Table of contents | Centred `ЗМІСТ`, plain entries with dot leaders; appendix grouping is optional |
+| Table of contents | Structural heading `ЗМІСТ`, plain entries with dot leaders; appendix grouping is optional |
 
 List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `ж)` is followed by `и)`.
 
@@ -75,6 +75,18 @@ For a department method that requires a separate divider before the appendices, 
 By default, neither a divider page nor appendix grouping is added to the table of contents. This option adds the page and the grouping together; it does not change page breaks between individual appendices.
 
 Sections are numbered automatically, so do not type the number into `\section{...}`. Figures, tables, listings and formulas are numbered within a section (`1.1`); in appendices they take the appendix letter (`А.1`).
+
+### Section headings
+
+Numbered sections and structural headings (including the contents title) default to bold uppercase with a 1.25 cm paragraph indent. Centering is also permitted. Write titles in their natural case so that contents entries and PDF bookmarks keep the original spelling. Start subsection and lower-level titles with a capital letter and omit the final period. [DSTU 3008:2015, clauses 7.1.20–7.1.21](https://itt-its.kpi.ua/wp-content/uploads/2023/10/dstu_3008-2015.pdf)
+
+Configure the two alignments independently in the preamble. This example centers structural headings while keeping numbered sections indented:
+
+```latex
+\reportheadings{section-align=indent,structural-align=center}
+```
+
+Both alignments accept `indent` or `center`. For local formatting requirements, `case=as-written` preserves the supplied capitalization and `weight=normal` selects regular type. The defaults are `case=uppercase` and `weight=bold`. Appendix titles have their own format.
 
 ### Report title page
 
