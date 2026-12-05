@@ -97,6 +97,26 @@ accepts line breaks and ordinary LaTeX text.
   {Вінниця — 2026}
 ```
 
+### Insert assignment pages and drawings from PDF
+
+Use `\includetaskpdf` to fit an assignment on A4 pages with the report's
+running page numbers. Use `\includedrawingpdf` to retain each drawing's
+original page size, orientation and scale, including mixed-size PDF files.
+
+```latex
+\includetaskpdf[pages=1]{task/assignment.pdf}
+
+% Inside an appendix, after its section heading
+\includedrawingpdf[pages={1,3-5},page-number=true]{sheets/drawings.pdf}
+```
+
+Both commands include all pages by default. Use `pages={...}` to select
+individual pages or ranges in order. Every inserted page counts toward report
+pagination. Use `page-number=false` to hide the printed number on an assignment
+or `page-number=true` to print it on a drawing. On drawings, `number-right`
+(default `11mm`) and `number-top` (default `17mm`) position the number's
+right edge and baseline relative to the sheet's top-right corner.
+
 ### Tables spanning several pages
 
 Use `longtable` directly in the document. After the caption row, pass the
