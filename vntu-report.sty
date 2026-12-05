@@ -235,6 +235,7 @@
 % Illustrations and tables: a float is set off from the text by one blank
 % line, and its contents are centred.
 \RequirePackage{graphicx}
+\RequirePackage{longtable}
 \RequirePackage{caption}
 \RequirePackage{float}
 
@@ -302,6 +303,14 @@
 \AddToHook{env/tabular*/begin}{\vntucellfont}
 \AddToHook{env/tabularx/begin}{\vntucellfont}
 \AddToHook{env/longtable/begin}{\vntucellfont}
+
+% After a longtable caption: column count and a header row without its final \\.
+\AddToHook{env/longtable/begin}{\renewcommand{\tablename}{Таблиця}}
+\newcommand{\vntutablehead}[2]{%
+  \hline #2 \\ \hline \endfirsthead
+  \multicolumn{#1}{l}{\normalfont\normalsize Продовження таблиці~\thetable}\\
+  \hline #2 \\ \hline \endhead
+}
 
 % Code is set at 12 pt, single-spaced and aligned left, with one blank line
 % above and below the block.
