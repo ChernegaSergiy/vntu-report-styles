@@ -147,6 +147,21 @@
 % Number illustrations, tables, listings and formulas within a section
 % (for example 3.2); in an appendix they take the appendix letter (А.1).
 \RequirePackage{amsmath}
+
+% Use the Ukrainian text family for Cyrillic math letters, including subscripts.
+\makeatletter
+\begingroup
+  \cyrillicfont
+  \xdef\vntucyrmathfamily{\f@family}
+\endgroup
+\makeatother
+\DeclareSymbolFont{vntucyrmath}{TU}{\vntucyrmathfamily}{m}{it}
+\SetSymbolFont{vntucyrmath}{bold}{TU}{\vntucyrmathfamily}{b}{it}
+\ExplSyntaxOn
+\int_step_inline:nnn {"0400} {"04FF}
+  { \Umathcode #1 = 7 \symvntucyrmath #1 \scan_stop: }
+\ExplSyntaxOff
+
 \counterwithin*{figure}{section}
 \counterwithin*{table}{section}
 \counterwithin*{equation}{section}
