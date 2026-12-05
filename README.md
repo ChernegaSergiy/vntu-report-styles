@@ -90,6 +90,8 @@ Both alignments accept `indent` or `center`. For local formatting requirements, 
 
 ### Report title page
 
+Some departments require a title page without an emblem. Check your department’s guidelines before using `\makeVNTUemblemtitle`. If an emblem is not permitted, use `\makeVNTUtitle`.
+
 Both `\makeVNTUtitle` and `\makeVNTUemblemtitle` use the settings shown in the usage example above. Set `\reportheader{...}` to the institution, faculty and department, using `\\` between lines. Set `\reportplaceyear{...}` to the full city and year line. Each field defaults to empty. When updating an existing report, add both commands to its preamble to retain both blocks.
 
 Set the student details in the same preamble:
