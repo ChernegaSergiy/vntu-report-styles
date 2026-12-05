@@ -76,7 +76,15 @@ By default, neither a divider page nor appendix grouping is added to the table o
 
 Sections are numbered automatically, so do not type the number into `\section{...}`. Figures, tables, listings and formulas are numbered within a section (`1.1`); in appendices they take the appendix letter (`А.1`).
 
-Title-page details are changed like this:
+### Report title page
+
+Both `\makeVNTUtitle` and `\makeVNTUemblemtitle` use the settings shown in
+the usage example above. Set `\reportheader{...}` to the institution, faculty
+and department, using `\\` between lines. Set `\reportplaceyear{...}` to the
+full city and year line. Each field defaults to empty. When updating an
+existing report, add both commands to its preamble to retain both blocks.
+
+Set the student details in the same preamble:
 
 ```latex
 \studentgroup{2АКІТР-25б}
