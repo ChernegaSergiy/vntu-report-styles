@@ -61,6 +61,8 @@ int main() { return 0; }
 \end{document}
 ```
 
+![Practical work report open in Overleaf](docs/images/overleaf-demo.png)
+
 For a department method that requires a separate divider before the appendices, enable the optional centered `ДОДАТКИ` page:
 
 ```latex
