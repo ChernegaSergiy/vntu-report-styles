@@ -175,6 +175,29 @@ All keys are optional. `caption` sets the title and `label` the name for `\ref`.
 
 Use the `listing` environment from [Usage](#usage) for short code written in the document itself.
 
+#### Page breaks in listings
+
+Both forms behave the same way. By default a listing that fits on one page is never split: if it does not fit in the space left on the current page, it moves whole to the next page. A listing taller than a page cannot be kept in one piece, so it is allowed to break between pages and no code is cut off.
+
+To allow page breaks in a single listing, pass `keep-together=false`. In the environment it is the optional argument; a float placement such as `[H]` is accepted and ignored:
+
+```latex
+\includelisting[caption=Великий файл, keep-together=false]{src/main.c}
+
+\begin{listing}[keep-together=false]
+\caption{Великий фрагмент}
+\begin{verbatim}
+...
+\end{verbatim}
+\end{listing}
+```
+
+To change the default for the whole report, put this in the preamble:
+
+```latex
+\reportlistings{keep-together=false}
+```
+
 ## Table of contents
 
 `\tableofcontents` lists numbered sections, subsections and points. Unnumbered structural elements are added with `\structsection`; the optional argument is the entry text, since the standard sets entries in sentence case:
