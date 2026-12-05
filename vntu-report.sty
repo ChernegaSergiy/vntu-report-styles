@@ -5,7 +5,7 @@
 \DeclareOption{appendix-divider}{\vntureportappendixdividertrue}
 \ProcessOptions\relax
 
-% Shared VNTU report layout for OOP, database systems, and other disciplines.
+% Shared VNTU report layout for student reports.
 % Formatting follows DSTU 3008:2015.
 
 % Set the document language.
@@ -574,14 +574,6 @@
 \end{titlepage}
 \setcounter{page}{2}
 \setlength{\parindent}{1.25cm}
-}
-
-\newcommand{\makeOOPtitle}[2]{%
-  \makeVNTUtitle{Практична робота}{#1}{Об'єктно-орієнтоване програмування}{#2}{ст. викл. каф. КСУ}{Богдан Білецький}%
-}
-
-\newcommand{\makeSUBDtitle}[2]{%
-  \makeVNTUtitle{Лабораторна робота}{#1}{Системи управління базами даних}{#2}{ас. каф. КСУ}{Фредерік Гуральник}%
 }
 
 \RequirePackage[hidelinks]{hyperref}
