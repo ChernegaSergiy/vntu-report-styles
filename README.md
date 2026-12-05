@@ -91,6 +91,16 @@ Set the student details in the same preamble:
 \studentname{Name Surname}
 ```
 
+For a team report, call `\addreportauthor{group}{name}` once for each
+author in the preamble. Both report title commands print the authors in the
+order given, each with their own group. This list replaces the single-student
+details.
+
+```latex
+\addreportauthor{2АКІТР-25б}{Олена Коваль}
+\addreportauthor{1АКІТР-25б}{Іван Петренко}
+```
+
 ### Explanatory note title page
 
 Use `\makeVNTUnotetitle` after `\begin{document}`. Supply the institution,
