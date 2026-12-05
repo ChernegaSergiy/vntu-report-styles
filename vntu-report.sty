@@ -205,7 +205,7 @@
 % of contents too. The optional argument is the entry text when it differs from
 % the heading: the standard's example sets entries in sentence case.
 \NewDocumentCommand{\structsection}{o m}{%
-  \section*{#2}%
+  \section*{\phantomsection#2}%
   \addcontentsline{toc}{section}{\IfValueTF{#1}{#1}{#2}}%
 }
 
