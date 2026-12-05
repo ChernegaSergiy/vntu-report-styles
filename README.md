@@ -97,6 +97,20 @@ accepts line breaks and ordinary LaTeX text.
   {Вінниця — 2026}
 ```
 
+### Tables spanning several pages
+
+Use `longtable` directly in the document. After the caption row, pass the
+column count and column headings to `\vntutablehead`. Each following page
+repeats the headings beneath “Продовження таблиці” and the table number.
+
+```latex
+\begin{longtable}{|l|l|c|}
+\caption{Перелік елементів}\label{tab:elements}\\
+\vntutablehead{3}{Позначення & Найменування & Кількість}
+R1 & Резистор & 1 \\ \hline
+\end{longtable}
+```
+
 ## Table of contents
 
 `\tableofcontents` lists numbered sections, subsections and points. Unnumbered structural elements are added with `\structsection`; the optional argument is the entry text, since the standard sets entries in sentence case:
