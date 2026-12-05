@@ -190,4 +190,4 @@ This project is licensed under the CSSM Unlimited License v2.0 (CSSM-ULv2). See 
 
 ## Acknowledgments
 
-The emblem title page idea was inspired by [lpnu_doc_templates](https://github.com/miliukhin/lpnu_doc_templates)
+The emblem title page idea was inspired by [Автогенератор звітів для НУ "ЛП"](https://github.com/miliukhin/lpnu_doc_templates)
