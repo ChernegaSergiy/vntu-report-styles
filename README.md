@@ -36,6 +36,8 @@ List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `�
 ```latex
 \documentclass[a4paper]{article}
 \usepackage{vntu-report}
+\reportheader{Назва університету\\Факультет\\Кафедра}
+\reportplaceyear{Місто — рік}
 
 \begin{document}
 \makeVNTUtitle{Практична робота}{3}{Назва дисципліни}%
