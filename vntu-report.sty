@@ -585,6 +585,9 @@
 }
 
 \RequirePackage[hidelinks]{hyperref}
+\RequirePackage{lastpage}
+% Link to the final page, but count PDF pages even if numbering restarts.
+\newcommand*{\vntutotalpages}{\hyperref[LastPage]{\PreviousTotalPages}}
 \urlstyle{same}
 
 \endinput
