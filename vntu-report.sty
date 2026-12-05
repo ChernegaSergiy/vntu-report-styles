@@ -24,8 +24,8 @@
 % Polyglossia needs explicit fonts for Cyrillic; some installed Times New Roman
 % and Courier New faces do not advertise Cyrillic coverage.
 \IfFontExistsTF{Liberation Serif}
-  {\newfontfamily\cyrillicfont{Liberation Serif}}
-  {\newfontfamily\cyrillicfont{TeX Gyre Termes}}
+  {\newfontfamily\cyrillicfont[Ligatures=TeX]{Liberation Serif}}
+  {\newfontfamily\cyrillicfont[Ligatures=TeX]{TeX Gyre Termes}}
 
 % Use Courier New for code and fall back to its metric-compatible clones.
 \IfFontExistsTF{Courier New}
