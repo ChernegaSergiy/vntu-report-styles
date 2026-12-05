@@ -66,6 +66,82 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
+% Include assignment pages on A4 and drawings on their original paper.
+\RequirePackage{pdfpages}
+\ExplSyntaxOn
+\keys_define:nn { vntu/pdf }
+  {
+    pages .tl_set:N = \l__vntu_pages_tl,
+    page-number .bool_set:N = \l__vntu_number_bool,
+    number-right .dim_set:N = \l__vntu_right_dim,
+    number-top .dim_set:N = \l__vntu_top_dim,
+  }
+\NewDocumentCommand \includetaskpdf { O{} m }
+  {
+    \group_begin:
+    \keys_set:nn { vntu/pdf } { pages=-, page-number=true, #1 }
+    \use:e
+      {
+        \exp_not:N \includepdf
+          [pages={\l__vntu_pages_tl},
+           pagecommand={\exp_not:N \thispagestyle
+             {\bool_if:NTF \l__vntu_number_bool {fancy}{empty}}}]
+          {\exp_not:n {#2}}
+      }
+    \group_end:
+  }
+
+\cs_new_protected:Npn \__vntu_draw_number:
+  {
+    \bool_if:NT \l__vntu_number_bool
+      {
+        \put(\LenToUnit{\dimexpr\paperwidth-\l__vntu_right_dim\relax},
+             \LenToUnit{\dimexpr\paperheight-\l__vntu_top_dim\relax})
+          {\makebox[0pt][r]{\normalfont\normalsize\thepage}}
+      }
+  }
+\tl_new:N \l__vntu_pagecount_tl
+\seq_new:N \l__vntu_range_seq
+\int_new:N \l__vntu_first_int
+\int_new:N \l__vntu_last_int
+\msg_new:nnn { vntu } { invalid-pages } { Invalid~drawing~page~selection:~'#1'. }
+% pdfpages chooses one paper size per call. Include each selected drawing
+% separately so mixed-size files retain the dimensions of every sheet.
+\cs_new_protected:Npn \__vntu_drawing_range:nn #1#2
+  {
+    \regex_match:nnTF { \A ( \d+ | \d* - \d* ) \Z } {#1}
+      {
+        \seq_set_split:Nnn \l__vntu_range_seq {-} {#1}
+        \tl_set:Ne \l_tmpa_tl {\seq_item:Nn \l__vntu_range_seq {1}}
+        \tl_set:Ne \l_tmpb_tl {\seq_item:Nn \l__vntu_range_seq {-1}}
+        \int_set:Nn \l__vntu_first_int {\tl_if_empty:NTF \l_tmpa_tl {1}{\l_tmpa_tl}}
+        \int_set:Nn \l__vntu_last_int
+          {\tl_if_empty:NTF \l_tmpb_tl {\l__vntu_pagecount_tl}{\l_tmpb_tl}}
+        \int_compare:nTF
+          { 1 <= \int_min:nn {\l__vntu_first_int}{\l__vntu_last_int}
+              <= \int_max:nn {\l__vntu_first_int}{\l__vntu_last_int}
+              <= \l__vntu_pagecount_tl }
+          {
+            \int_step_inline:nnnn {\l__vntu_first_int}
+              {\int_compare:nNnTF {\l__vntu_first_int}>{\l__vntu_last_int}{-1}{1}}
+              {\l__vntu_last_int}
+              {\includepdf[pages=##1,fitpaper,picturecommand={\__vntu_draw_number:}]{#2}}
+          }
+          {\msg_error:nnn {vntu}{invalid-pages}{#1}}
+      }
+      {\msg_error:nnn {vntu}{invalid-pages}{#1}}
+  }
+\NewDocumentCommand \includedrawingpdf { O{} m }
+  {
+    \group_begin:
+    \keys_set:nn { vntu/pdf }
+      {pages=-,page-number=false,number-right=11mm,number-top=17mm,#1}
+    \graphics_get_pagecount:nN {#2} \l__vntu_pagecount_tl
+    \exp_args:NV \clist_map_inline:nn \l__vntu_pages_tl {\__vntu_drawing_range:nn {##1}{#2}}
+    \group_end:
+  }
+\ExplSyntaxOff
+
 % Use one-and-a-half line spacing and avoid stretching the final page.
 \RequirePackage{setspace}
 \setstretch{1.5}
