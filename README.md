@@ -187,3 +187,7 @@ Please make sure to update tests as appropriate and adhere to the existing codin
 ## License
 
 This project is licensed under the CSSM Unlimited License v2.0 (CSSM-ULv2). See the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+The emblem title page idea was inspired by [lpnu_doc_templates](https://github.com/miliukhin/lpnu_doc_templates)
