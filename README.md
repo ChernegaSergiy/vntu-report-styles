@@ -159,6 +159,22 @@ R1 & Резистор & 1 \\ \hline
 \end{longtable}
 ```
 
+### Code listings from files
+
+Use `\includelisting` to insert a source file as a numbered listing, so the code is not copied into the document. The caption, numbering and code formatting match the `listing` environment, and a long file continues on the next page.
+
+```latex
+Код наведено у лістингу~\ref{lst:sort}.
+
+\includelisting[caption=Сортування обміном, label=lst:sort]{src/bubble_sort.c}
+
+\includelisting[caption=Фрагмент функції, lines=12-30]{src/bubble_sort.c}
+```
+
+All keys are optional. `caption` sets the title and `label` the name for `\ref`. `lines` selects part of the file: `N` is a single line, `N-M` a range, `N-` runs to the end and `-M` starts at the first line. Without `caption` the code is inserted without a title or number. Tabs are expanded to four spaces and long lines are wrapped.
+
+Use the `listing` environment from [Usage](#usage) for short code written in the document itself.
+
 ## Table of contents
 
 `\tableofcontents` lists numbered sections, subsections and points. Unnumbered structural elements are added with `\structsection`; the optional argument is the entry text, since the standard sets entries in sentence case:
