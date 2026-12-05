@@ -2,7 +2,7 @@
 
 LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex` or `lualatex`.
 
-![Practical work report open in Overleaf](docs/images/overleaf-demo.png)
+![VNTU report title page with emblem in Overleaf](docs/images/overleaf-demo.png)
 
 ## What it sets
 
