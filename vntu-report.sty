@@ -437,13 +437,15 @@
 \newcommand*{\vntucodesep}{\baselineskip}
 \RequirePackage{fancyvrb}
 \RequirePackage{fvextra}
-\DefineVerbatimEnvironment{verbatim}{Verbatim}{
+\fvset{
   fontsize=\fontsize{12pt}{13.6pt}\selectfont,
   fontfamily=tt,
   breaklines=true,
   baselinestretch=1.0,
+  tabsize=4,
   listparameters=\setlength{\topsep}{\vntucodesep}\setlength{\partopsep}{0pt}
 }
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{}
 
 % Every paragraph keeps its indent, also the one that follows code or a list.
 \makeatletter
