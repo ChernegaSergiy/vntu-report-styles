@@ -78,11 +78,7 @@ Sections are numbered automatically, so do not type the number into `\section{..
 
 ### Report title page
 
-Both `\makeVNTUtitle` and `\makeVNTUemblemtitle` use the settings shown in
-the usage example above. Set `\reportheader{...}` to the institution, faculty
-and department, using `\\` between lines. Set `\reportplaceyear{...}` to the
-full city and year line. Each field defaults to empty. When updating an
-existing report, add both commands to its preamble to retain both blocks.
+Both `\makeVNTUtitle` and `\makeVNTUemblemtitle` use the settings shown in the usage example above. Set `\reportheader{...}` to the institution, faculty and department, using `\\` between lines. Set `\reportplaceyear{...}` to the full city and year line. Each field defaults to empty. When updating an existing report, add both commands to its preamble to retain both blocks.
 
 Set the student details in the same preamble:
 
@@ -91,10 +87,7 @@ Set the student details in the same preamble:
 \studentname{Name Surname}
 ```
 
-For a team report, call `\addreportauthor{group}{name}` once for each
-author in the preamble. Both report title commands print the authors in the
-order given, each with their own group. This list replaces the single-student
-details.
+For a team report, call `\addreportauthor{group}{name}` once for each author in the preamble. Both report title commands print the authors in the order given, each with their own group. This list replaces the single-student details.
 
 ```latex
 \addreportauthor{2АКІТР-25б}{Олена Коваль}
@@ -103,10 +96,7 @@ details.
 
 ### Explanatory note title page
 
-Use `\makeVNTUnotetitle` after `\begin{document}`. Supply the institution,
-work description, topic, document identifiers, author and approval details,
-and place and year in that order. Use `{}` for an unused field. Each block
-accepts line breaks and ordinary LaTeX text.
+Use `\makeVNTUnotetitle` after `\begin{document}`. Supply the institution, work description, topic, document identifiers, author and approval details, and place and year in that order. Use `{}` for an unused field. Each block accepts line breaks and ordinary LaTeX text.
 
 ```latex
 \makeVNTUnotetitle
@@ -120,8 +110,7 @@ accepts line breaks and ordinary LaTeX text.
 
 ### Total page count in an abstract
 
-Use `\vntutotalpages` for the total number of pages in the compiled PDF,
-including the title page, inserted PDFs and appendices. For example:
+Use `\vntutotalpages` for the total number of pages in the compiled PDF, including the title page, inserted PDFs and appendices. For example:
 
 ```latex
 Пояснювальна записка містить \vntutotalpages~с.
@@ -131,9 +120,7 @@ Build with `latexmk` or rerun LaTeX after pagination changes.
 
 ### Insert assignment pages and drawings from PDF
 
-Use `\includetaskpdf` to fit an assignment on A4 pages with the report's
-running page numbers. Use `\includedrawingpdf` to retain each drawing's
-original page size, orientation and scale, including mixed-size PDF files.
+Use `\includetaskpdf` to fit an assignment on A4 pages with the report's running page numbers. Use `\includedrawingpdf` to retain each drawing's original page size, orientation and scale, including mixed-size PDF files.
 
 ```latex
 \includetaskpdf[pages=1]{task/assignment.pdf}
@@ -142,18 +129,11 @@ original page size, orientation and scale, including mixed-size PDF files.
 \includedrawingpdf[pages={1,3-5},page-number=true]{sheets/drawings.pdf}
 ```
 
-Both commands include all pages by default. Use `pages={...}` to select
-individual pages or ranges in order. Every inserted page counts toward report
-pagination. Use `page-number=false` to hide the printed number on an assignment
-or `page-number=true` to print it on a drawing. On drawings, `number-right`
-(default `11mm`) and `number-top` (default `17mm`) position the number's
-right edge and baseline relative to the sheet's top-right corner.
+Both commands include all pages by default. Use `pages={...}` to select individual pages or ranges in order. Every inserted page counts toward report pagination. Use `page-number=false` to hide the printed number on an assignment or `page-number=true` to print it on a drawing. On drawings, `number-right` (default `11mm`) and `number-top` (default `17mm`) position the number's right edge and baseline relative to the sheet's top-right corner.
 
 ### Tables spanning several pages
 
-Use `longtable` directly in the document. After the caption row, pass the
-column count and column headings to `\vntutablehead`. Each following page
-repeats the headings beneath “Продовження таблиці” and the table number.
+Use `longtable` directly in the document. After the caption row, pass the column count and column headings to `\vntutablehead`. Each following page repeats the headings beneath “Продовження таблиці” and the table number.
 
 ```latex
 \begin{longtable}{|l|l|c|}
