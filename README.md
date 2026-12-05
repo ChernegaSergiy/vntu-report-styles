@@ -97,6 +97,17 @@ accepts line breaks and ordinary LaTeX text.
   {Вінниця — 2026}
 ```
 
+### Total page count in an abstract
+
+Use `\vntutotalpages` for the total number of pages in the compiled PDF,
+including the title page, inserted PDFs and appendices. For example:
+
+```latex
+Пояснювальна записка містить \vntutotalpages~с.
+```
+
+Build with `latexmk` or rerun LaTeX after pagination changes.
+
 ### Insert assignment pages and drawings from PDF
 
 Use `\includetaskpdf` to fit an assignment on A4 pages with the report's
