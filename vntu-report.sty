@@ -465,6 +465,84 @@
 \counterwithin*{listing}{section}
 \renewcommand{\thelisting}{\ifnum\value{section}>0 \thesection.\fi\arabic{listing}}
 
+% Include a source file as a listing: \includelisting[caption=..., label=...,
+% lines=5-20]{path}. Unlike the listing float it may continue on the next page,
+% so long files fit. lines accepts N, N-M, N- and -M; all keys are optional.
+\ExplSyntaxOn
+\tl_new:N \l__vntu_lst_caption_tl
+\tl_new:N \l__vntu_lst_label_tl
+\tl_new:N \l__vntu_lst_lines_tl
+\tl_new:N \l__vntu_lst_options_tl
+\seq_new:N \l__vntu_lst_match_seq
+\keys_define:nn { vntu/listing }
+  {
+    caption .tl_set:N = \l__vntu_lst_caption_tl,
+    label   .tl_set:N = \l__vntu_lst_label_tl,
+    lines   .tl_set:N = \l__vntu_lst_lines_tl,
+  }
+\msg_new:nnn { vntu } { invalid-lines }
+  { Invalid~line~range~'#1'.~Use~N,~N-M,~N-~or~-M. }
+
+% Turn a range such as 5-20 into fancyvrb's firstline and lastline options.
+\cs_new_protected:Npn \__vntu_lst_range:n #1
+  {
+    \tl_clear:N \l__vntu_lst_options_tl
+    \tl_if_empty:nF {#1}
+      {
+        \regex_extract_once:nnNTF { \A (\d*) (-?) (\d*) \Z } {#1} \l__vntu_lst_match_seq
+          {
+            \tl_set:Ne \l_tmpa_tl { \seq_item:Nn \l__vntu_lst_match_seq {2} }
+            \tl_set:Ne \l_tmpb_tl { \seq_item:Nn \l__vntu_lst_match_seq {3} }
+            \tl_set:Ne \l_tmpc_tl { \seq_item:Nn \l__vntu_lst_match_seq {4} }
+            \tl_if_empty:NTF \l_tmpb_tl
+              {
+                \tl_if_empty:NTF \l_tmpa_tl
+                  { \msg_error:nnn { vntu } { invalid-lines } {#1} }
+                  {
+                    \tl_set:Ne \l__vntu_lst_options_tl
+                      { firstline=\l_tmpa_tl , lastline=\l_tmpa_tl }
+                  }
+              }
+              {
+                \tl_if_empty:NF \l_tmpa_tl
+                  { \tl_put_right:Ne \l__vntu_lst_options_tl { firstline=\l_tmpa_tl , } }
+                \tl_if_empty:NF \l_tmpc_tl
+                  { \tl_put_right:Ne \l__vntu_lst_options_tl { lastline=\l_tmpc_tl } }
+              }
+          }
+          { \msg_error:nnn { vntu } { invalid-lines } {#1} }
+      }
+  }
+
+\NewDocumentCommand \includelisting { O{} m }
+  {
+    \group_begin:
+    \tl_clear:N \l__vntu_lst_caption_tl
+    \tl_clear:N \l__vntu_lst_label_tl
+    \tl_clear:N \l__vntu_lst_lines_tl
+    \keys_set:nn { vntu/listing } {#1}
+    \exp_args:NV \__vntu_lst_range:n \l__vntu_lst_lines_tl
+    \par \addvspace { \baselineskip }
+    \tl_if_empty:NF \l__vntu_lst_caption_tl
+      {
+        \exp_args:NnV \captionof { listing } \l__vntu_lst_caption_tl
+        \tl_if_empty:NF \l__vntu_lst_label_tl
+          { \exp_args:NV \label \l__vntu_lst_label_tl }
+        \nopagebreak [4]
+      }
+    % The blank line below the code comes from \addvspace, not from the list.
+    \renewcommand* { \vntucodesep } { 0pt }
+    \use:e
+      {
+        \exp_not:N \VerbatimInput [ \l__vntu_lst_options_tl ]
+          { \exp_not:n {#2} }
+      }
+    \par \addvspace { \baselineskip }
+    \group_end:
+    \vntukeepindent
+  }
+\ExplSyntaxOff
+
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
