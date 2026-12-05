@@ -444,6 +444,23 @@
 \newcommand{\studentgroup}[1]{\renewcommand{\vntustudentgroup}{#1}}
 \newcommand{\studentname}[1]{\renewcommand{\vntustudentname}{#1}}
 
+% An explicit author list replaces the single-student defaults on report titles.
+\ExplSyntaxOn
+\seq_new:N \l__vntu_authors_seq
+\NewDocumentCommand \addreportauthor { m m }
+  { \seq_put_right:Nn \l__vntu_authors_seq { #2,~ст.~гр.~#1 } }
+\cs_new_protected:Npn \vntureportauthors
+  {
+    \seq_if_empty:NTF \l__vntu_authors_seq
+      { Виконав~ст.~гр.~\vntustudentgroup \\ \vntustudentname }
+      {
+        \int_compare:nNnTF {\seq_count:N \l__vntu_authors_seq} = {1}
+          {Виконав:}{Виконали:} \\
+        \seq_use:Nn \l__vntu_authors_seq {\\}
+      }
+  }
+\ExplSyntaxOff
+
 % Explanatory note: institution, work description, topic, identifiers,
 % author/approval block, place and year. Empty blocks take no space.
 \newcommand{\makeVNTUnotetitle}[6]{%
@@ -500,8 +517,7 @@
 
 \begin{flushright}
 \begin{minipage}{0.55\textwidth}
-Виконав ст. гр. \vntustudentgroup\\
-\vntustudentname\\
+\vntureportauthors\\
 Перевірив #5\\
 #6
 \end{minipage}
@@ -553,8 +569,7 @@
 
 \begin{flushright}
 \begin{minipage}{0.55\textwidth}
-Виконав ст. гр. \vntustudentgroup\\
-\vntustudentname\\
+\vntureportauthors\\
 Перевірив #5\\
 #6
 \end{minipage}
