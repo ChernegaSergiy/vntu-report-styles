@@ -456,32 +456,80 @@
 \AddToHook{env/enumerate/after}{\vntukeepindent}
 \AddToHook{env/itemize/after}{\vntukeepindent}
 
-% A listing is a numbered float: put \caption above a verbatim block, and
-% refer to it with \ref. Numbers follow sections like figures (Лістинг 1.1).
+% A listing is a caption above a code block, numbered within a section like
+% figures (Лістинг 1.1). \newfloat only provides the counter, the name and
+% \listoflistings; the listing environment and \includelisting below place the
+% block themselves so that long code is never cut off.
 \newfloat{listing}{H}{lol}
-\floatstyle{plaintop}
-\restylefloat{listing}
-\AddToHook{env/listing/begin}{\renewcommand*{\vntucodesep}{0pt}}
 \counterwithin*{listing}{section}
 \renewcommand{\thelisting}{\ifnum\value{section}>0 \thesection.\fi\arabic{listing}}
 
-% Include a source file as a listing: \includelisting[caption=..., label=...,
-% lines=5-20]{path}. Unlike the listing float it may continue on the next page,
-% so long files fit. lines accepts N, N-M, N- and -M; all keys are optional.
+% Both forms build the caption and code in a box. By default a block that fits
+% on one page is never split: it moves whole to the next page. A block taller
+% than a page is released instead, so it breaks between pages. Set
+% keep-together=false (per listing, or for all with \reportlistings) to allow
+% page breaks in every listing.
 \ExplSyntaxOn
+\box_new:N \l__vntu_lst_box
+\bool_new:N \g__vntu_lst_keep_bool
+\bool_new:N \l__vntu_lst_keep_bool
+\bool_gset_true:N \g__vntu_lst_keep_bool
 \tl_new:N \l__vntu_lst_caption_tl
 \tl_new:N \l__vntu_lst_label_tl
 \tl_new:N \l__vntu_lst_lines_tl
 \tl_new:N \l__vntu_lst_options_tl
 \seq_new:N \l__vntu_lst_match_seq
+
+\keys_define:nn { vntu/listing-config }
+  { keep-together .bool_gset:N = \g__vntu_lst_keep_bool }
+\NewDocumentCommand \reportlistings { m }
+  { \keys_set:nn { vntu/listing-config } {#1} }
+
 \keys_define:nn { vntu/listing }
+  { keep-together .bool_set:N = \l__vntu_lst_keep_bool }
+\keys_define:nn { vntu/listing-file }
   {
-    caption .tl_set:N = \l__vntu_lst_caption_tl,
-    label   .tl_set:N = \l__vntu_lst_label_tl,
-    lines   .tl_set:N = \l__vntu_lst_lines_tl,
+    caption       .tl_set:N   = \l__vntu_lst_caption_tl,
+    label         .tl_set:N   = \l__vntu_lst_label_tl,
+    lines         .tl_set:N   = \l__vntu_lst_lines_tl,
+    keep-together .bool_set:N = \l__vntu_lst_keep_bool,
   }
 \msg_new:nnn { vntu } { invalid-lines }
   { Invalid~line~range~'#1'.~Use~N,~N-M,~N-~or~-M. }
+
+\cs_new_protected:Npn \__vntu_lst_start:
+  {
+    \par \addvspace { \baselineskip }
+    % The blank lines around the block come from \addvspace, not from the list.
+    \renewcommand* { \vntucodesep } { 0pt }
+    \vbox_set:Nw \l__vntu_lst_box
+  }
+\cs_new_protected:Npn \__vntu_lst_stop:
+  {
+    \vbox_set_end:
+    \bool_lazy_and:nnTF
+      { \l__vntu_lst_keep_bool }
+      {
+        \dim_compare_p:nNn
+          { \box_ht:N \l__vntu_lst_box + \box_dp:N \l__vntu_lst_box }
+          < { \textheight }
+      }
+      { \box_use_drop:N \l__vntu_lst_box }
+      { \vbox_unpack_drop:N \l__vntu_lst_box }
+    \par \addvspace { \baselineskip }
+  }
+
+% \begin{listing} ... \caption{...} <code> \end{listing}. The optional argument
+% takes keep-together; a float placement such as [H] is accepted and ignored.
+\RenewDocumentEnvironment { listing } { O{} }
+  {
+    \bool_set_eq:NN \l__vntu_lst_keep_bool \g__vntu_lst_keep_bool
+    \regex_match:nnF { \A [!htbpH]* \Z } {#1}
+      { \keys_set:nn { vntu/listing } {#1} }
+    \tl_set:cn { @captype } { listing }
+    \__vntu_lst_start:
+  }
+  { \__vntu_lst_stop: }
 
 % Turn a range such as 5-20 into fancyvrb's firstline and lastline options.
 \cs_new_protected:Npn \__vntu_lst_range:n #1
@@ -514,15 +562,19 @@
       }
   }
 
+% Include a source file as a listing: \includelisting[caption=..., label=...,
+% lines=5-20, keep-together=false]{path}. lines accepts N, N-M, N- and -M; all
+% keys are optional.
 \NewDocumentCommand \includelisting { O{} m }
   {
     \group_begin:
     \tl_clear:N \l__vntu_lst_caption_tl
     \tl_clear:N \l__vntu_lst_label_tl
     \tl_clear:N \l__vntu_lst_lines_tl
-    \keys_set:nn { vntu/listing } {#1}
+    \bool_set_eq:NN \l__vntu_lst_keep_bool \g__vntu_lst_keep_bool
+    \keys_set:nn { vntu/listing-file } {#1}
     \exp_args:NV \__vntu_lst_range:n \l__vntu_lst_lines_tl
-    \par \addvspace { \baselineskip }
+    \__vntu_lst_start:
     \tl_if_empty:NF \l__vntu_lst_caption_tl
       {
         \exp_args:NnV \captionof { listing } \l__vntu_lst_caption_tl
@@ -530,14 +582,12 @@
           { \exp_args:NV \label \l__vntu_lst_label_tl }
         \nopagebreak [4]
       }
-    % The blank line below the code comes from \addvspace, not from the list.
-    \renewcommand* { \vntucodesep } { 0pt }
     \use:e
       {
         \exp_not:N \VerbatimInput [ \l__vntu_lst_options_tl ]
           { \exp_not:n {#2} }
       }
-    \par \addvspace { \baselineskip }
+    \__vntu_lst_stop:
     \group_end:
     \vntukeepindent
   }
