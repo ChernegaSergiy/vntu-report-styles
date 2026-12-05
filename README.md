@@ -19,6 +19,8 @@ LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex` o
 
 List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `ж)` is followed by `и)`.
 
+The style was created following these formatting requirements: [Вимоги до оформлення звітів з практичних занять](https://www.scribd.com/document/646835494/%D0%92%D0%B8%D0%BC%D0%BE%D0%B3%D0%B8-%D0%B4%D0%BE-%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F-%D0%B7%D0%B2%D1%96%D1%82%D1%96%D0%B2).
+
 ## Example
 
 [`examples/sorting-lab`](examples/sorting-lab) is a complete lab report set with this style: title page, table of contents, numbered sections, a list, a figure, a formula, a table, listings and an appendix. The built PDF is [`main.pdf`](examples/sorting-lab/main.pdf).
