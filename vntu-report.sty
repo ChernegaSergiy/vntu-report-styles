@@ -260,14 +260,15 @@
   skip=6pt,
   belowskip=0pt
 }
-\captionsetup[table]{
-  name=Таблиця,
-  justification=raggedright,
-  singlelinecheck=false,
-  format=indented,
-  position=top,
-  skip=6pt
-}
+\AddToHook{env/table/begin}{%
+  \captionsetup{
+    name=Таблиця,
+    justification=raggedright,
+    singlelinecheck=false,
+    format=indented,
+    position=top,
+    skip=6pt
+  }}
 
 % Table cells use 12 pt with single spacing and no paragraph indent.
 \newcommand*{\vntucellfont}{%
@@ -306,17 +307,18 @@
 \newfloat{listing}{H}{lol}
 \floatstyle{plaintop}
 \restylefloat{listing}
-\AddToHook{env/listing/begin}{\renewcommand*{\vntucodesep}{0pt}}
+\AddToHook{env/listing/begin}{%
+  \renewcommand*{\vntucodesep}{0pt}%
+  \captionsetup{
+    name=Лістинг,
+    justification=raggedright,
+    singlelinecheck=false,
+    format=indented,
+    position=top,
+    skip=6pt
+  }}
 \counterwithin*{listing}{section}
 \renewcommand{\thelisting}{\ifnum\value{section}>0 \thesection.\fi\arabic{listing}}
-\captionsetup[listing]{
-  name=Лістинг,
-  justification=raggedright,
-  singlelinecheck=false,
-  format=indented,
-  position=top,
-  skip=6pt
-}
 
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
