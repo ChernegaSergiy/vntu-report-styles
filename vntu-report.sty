@@ -260,16 +260,37 @@
   skip=6pt,
   belowskip=0pt
 }
-\AddToHook{env/table/begin}{%
-  \captionsetup{
-    name=Таблиця,
-    justification=raggedright,
-    singlelinecheck=false,
-    format=indented,
-    position=top,
-    skip=6pt
-  }}
 
+% Apply table/listing caption options only when such a caption is used, avoiding
+% caption-package warnings in reports that contain neither type.
+\makeatletter
+\AddToHook{cmd/caption/before}{%
+  \ifcsname @captype\endcsname
+    \def\vntutable{table}%
+    \ifx\@captype\vntutable
+      \captionsetup{
+        name=Таблиця,
+        justification=raggedright,
+        singlelinecheck=false,
+        format=indented,
+        position=top,
+        skip=6pt
+      }%
+    \else
+      \def\vntulisting{listing}%
+      \ifx\@captype\vntulisting
+        \captionsetup{
+          name=Лістинг,
+          justification=raggedright,
+          singlelinecheck=false,
+          format=indented,
+          position=top,
+          skip=6pt
+        }%
+      \fi
+    \fi
+  \fi}
+\makeatother
 % Table cells use 12 pt with single spacing and no paragraph indent.
 \newcommand*{\vntucellfont}{%
   \setstretch{1}\fontsize{12pt}{13.8pt}\selectfont
@@ -307,16 +328,7 @@
 \newfloat{listing}{H}{lol}
 \floatstyle{plaintop}
 \restylefloat{listing}
-\AddToHook{env/listing/begin}{%
-  \renewcommand*{\vntucodesep}{0pt}%
-  \captionsetup{
-    name=Лістинг,
-    justification=raggedright,
-    singlelinecheck=false,
-    format=indented,
-    position=top,
-    skip=6pt
-  }}
+\AddToHook{env/listing/begin}{\renewcommand*{\vntucodesep}{0pt}}
 \counterwithin*{listing}{section}
 \renewcommand{\thelisting}{\ifnum\value{section}>0 \thesection.\fi\arabic{listing}}
 
