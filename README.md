@@ -80,6 +80,23 @@ Title-page details are changed like this:
 \studentname{Name Surname}
 ```
 
+### Explanatory note title page
+
+Use `\makeVNTUnotetitle` after `\begin{document}`. Supply the institution,
+work description, topic, document identifiers, author and approval details,
+and place and year in that order. Use `{}` for an unused field. Each block
+accepts line breaks and ordinary LaTeX text.
+
+```latex
+\makeVNTUnotetitle
+  {Вінницький національний технічний університет\\Кафедра …}
+  {до проєкту з дисципліни «…»}
+  {на тему «…»}
+  {Шифр документа …}
+  {Виконав: …\\Керівник: …}
+  {Вінниця — 2026}
+```
+
 ## Table of contents
 
 `\tableofcontents` lists numbered sections, subsections and points. Unnumbered structural elements are added with `\structsection`; the optional argument is the entry text, since the standard sets entries in sentence case:
@@ -108,20 +125,3 @@ Please make sure to update tests as appropriate and adhere to the existing codin
 ## License
 
 This project is licensed under the CSSM Unlimited License v2.0 (CSSM-ULv2). See the [LICENSE](LICENSE) file for details.
-
-## Explanatory note title page
-
-Use `\makeVNTUnotetitle` after `\begin{document}`. Supply the institution,
-work description, topic, document identifiers, author and approval details,
-and place and year in that order. Use `{}` for an unused field. Each block
-accepts line breaks and ordinary LaTeX text.
-
-```latex
-\makeVNTUnotetitle
-  {Вінницький національний технічний університет\\Кафедра …}
-  {до проєкту з дисципліни «…»}
-  {на тему «…»}
-  {Шифр документа …}
-  {Виконав: …\\Керівник: …}
-  {Вінниця — 2026}
-```
