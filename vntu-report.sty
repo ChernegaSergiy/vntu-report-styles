@@ -9,6 +9,7 @@
 % Formatting follows DSTU 3008:2015.
 
 % Set the document language.
+\RequirePackage{etoolbox}
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
 \setmainlanguage{ukrainian}
@@ -342,6 +343,31 @@
 \newcommand{\vntustudentname}{Сергій Чернега}
 \newcommand{\studentgroup}[1]{\renewcommand{\vntustudentgroup}{#1}}
 \newcommand{\studentname}[1]{\renewcommand{\vntustudentname}{#1}}
+
+% Explanatory note: institution, work description, topic, identifiers,
+% author/approval block, place and year. Empty blocks take no space.
+\newcommand{\makeVNTUnotetitle}[6]{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \setstretch{1.2}
+  \centering
+  #1\par
+  \vfill
+  {\bfseries ПОЯСНЮВАЛЬНА ЗАПИСКА\par}
+  \ifblank{#2}{}{\smallskip #2\par}
+  \ifblank{#3}{}{\smallskip {\bfseries #3\par}}
+  \ifblank{#4}{}{\smallskip #4\par}
+  \vfill
+  \ifblank{#5}{}{%
+    \noindent\hfill\begin{minipage}{0.65\linewidth}
+      \raggedright #5
+    \end{minipage}\par
+    \vfill
+  }
+  #6\par
+  \end{titlepage}
+  \setcounter{page}{2}%
+}
 
 % Build a title page from the assignment and reviewer details.
 \newcommand{\makeVNTUtitle}[6]{%
