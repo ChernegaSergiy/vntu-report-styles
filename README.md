@@ -38,7 +38,8 @@ List letters skip `ґ`, `є`, `з`, `і`, `ї`, `й`, `о`, `ч` and `ь`, so `�
 \usepackage{vntu-report}
 
 \begin{document}
-\makeOOPtitle{3}{Topic title}  % or \makeSUBDtitle, or \makeVNTUtitle
+\makeVNTUtitle{Практична робота}{3}{Назва дисципліни}%
+  {Тема роботи}{Посада викладача}{Ім’я та прізвище}
 
 \section{Мета роботи}          % 1 Мета роботи
 \subsection{Підрозділ}         % 1.1 Підрозділ
