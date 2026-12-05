@@ -2,6 +2,8 @@
 
 LaTeX styles for VNTU reports that follow DSTU 3008:2015. Build with `xelatex` or `lualatex`.
 
+![Practical work report open in Overleaf](docs/images/overleaf-demo.png)
+
 ## What it sets
 
 | Requirement | Value |
@@ -60,8 +62,6 @@ int main() { return 0; }
 \section{Код програми}         % ДОДАТОК А; figures and tables become А.1, А.2
 \end{document}
 ```
-
-![Practical work report open in Overleaf](docs/images/overleaf-demo.png)
 
 For a department method that requires a separate divider before the appendices, enable the optional centered `ДОДАТКИ` page:
 
