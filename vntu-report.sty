@@ -180,13 +180,43 @@
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 \renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
 
-% Headings are plain (no boldface): sections are centred, the rest start at a
-% paragraph indent.
-\titleformat{\section}{\centering\normalfont}{\thesection}{0.5em}{}
+% DSTU 3008:2015, 7.1.20: top-level headings are bold and uppercase.
+\ExplSyntaxOn
+\keys_define:nn {vntu/headings}
+  {
+    section-align .choice:,
+    section-align / indent .code:n =
+      { \cs_set_eq:NN \vntusectionalign \filright
+        \cs_set:Npn \vntusectionindent {1.25cm} },
+    section-align / center .code:n =
+      { \cs_set_eq:NN \vntusectionalign \centering
+        \cs_set:Npn \vntusectionindent {0pt} },
+    structural-align .choice:,
+    structural-align / indent .code:n =
+      { \cs_set_eq:NN \vntustructalign \filright
+        \cs_set:Npn \vntustructindent {1.25cm}
+        \cs_set:Npn \vntutoclead {\hspace*{1.25cm}} },
+    structural-align / center .code:n =
+      { \cs_set_eq:NN \vntustructalign \centering
+        \cs_set:Npn \vntustructindent {0pt}
+        \cs_set_eq:NN \vntutoclead \hfill },
+    case .choice:,
+    case / uppercase .code:n = {\cs_set_eq:NN \vntuheadingcase \MakeUppercase},
+    case / as-written .code:n = {\cs_set_eq:NN \vntuheadingcase \use:n},
+    weight .choice:,
+    weight / bold .code:n = {\cs_set_eq:NN \vntuheadingweight \bfseries},
+    weight / normal .code:n = {\cs_set_eq:NN \vntuheadingweight \mdseries},
+  }
+\NewDocumentCommand \reportheadings {m} {\keys_set:nn {vntu/headings}{#1}}
+\reportheadings{section-align=indent,structural-align=indent,case=uppercase,weight=bold}
+\ExplSyntaxOff
+\titleformat{\section}{\normalfont\vntuheadingweight\vntusectionalign}{\thesection}{0.5em}{\vntuheadingcase}
+\titleformat{name=\section,numberless}{\normalfont\vntuheadingweight\vntustructalign}{}{0pt}{\vntuheadingcase}
 \titleformat{\subsection}{\normalfont}{\thesubsection}{0.5em}{}
 \titleformat{\subsubsection}{\normalfont}{\thesubsubsection}{0.5em}{}
 \titleformat{\paragraph}{\normalfont}{\theparagraph}{0.5em}{}
-\titlespacing{\section}{0pt}{12pt}{6pt}
+\titlespacing{\section}{\vntusectionindent}{12pt}{6pt}
+\titlespacing{name=\section,numberless}{\vntustructindent}{12pt}{6pt}
 \titlespacing{\subsection}{1.25cm}{10pt}{6pt}
 \titlespacing{\subsubsection}{1.25cm}{8pt}{4pt}
 \titlespacing{\paragraph}{1.25cm}{6pt}{3pt}
@@ -254,10 +284,9 @@
 \setlength{\cftbeforeparaskip}{0pt}
 \setlength{\cftbeforesubparaskip}{0pt}
 
-% The heading is ЗМІСТ in capitals, centred, in the same plain type as the
-% section headings.
-\gappto\captionsukrainian{\renewcommand{\contentsname}{ЗМІСТ}}
-\renewcommand{\cfttoctitlefont}{\hfill\normalfont\normalsize}
+% Apply the structural heading settings to the contents title as well.
+\gappto\captionsukrainian{\renewcommand{\contentsname}{\vntuheadingcase{Зміст}}}
+\renewcommand{\cfttoctitlefont}{\vntutoclead\normalfont\normalsize\vntuheadingweight}
 \setlength{\cftbeforetoctitleskip}{0pt}
 \renewcommand{\cftaftertoctitle}{\hfill\null\par\nopagebreak\noindent\hfill С.\par\nopagebreak}
 \setlength{\cftaftertoctitleskip}{0pt}
