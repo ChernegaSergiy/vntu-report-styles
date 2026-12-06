@@ -81,12 +81,14 @@ url = "http://ksu.vntu.edu.ua/index.php?lang=uk"
 id = "kn"
 faculty = "fiita"
 name = "Кафедра комп'ютерних наук"
+short = "КН"
 url = "http://kn.vntu.edu.ua/"
 
 [[department]]
 id = "sait"
 faculty = "fiita"
 name = "Кафедра системного аналізу та інформаційних технологій"
+short = "САІТ"
 url = "https://sait.vntu.edu.ua/"
 
 [[department]]
