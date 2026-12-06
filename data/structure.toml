@@ -30,6 +30,7 @@ url = "https://fiita.vntu.edu.ua/"
 [[faculty]]
 id = "bcei"
 name = "Факультет будівництва, цивільної та екологічної інженерії"
+short = "ФБЦЕІ"
 url = "https://bcei.vntu.edu.ua/"
 
 [[faculty]]
@@ -47,16 +48,19 @@ url = "https://fitki.vntu.edu.ua/"
 [[faculty]]
 id = "fmt"
 name = "Факультет машинобудування та транспорту"
+short = "ФМТ"
 url = "http://fmt.vntu.edu.ua/"
 
 [[faculty]]
 id = "inrtzp"
 name = "Факультет інформаційних електронних систем"
+short = "ФІЕС"
 url = "http://inrtzp.vntu.edu.ua/ua/"
 
 [[faculty]]
 id = "fmib"
 name = "Факультет менеджменту та інформаційної безпеки"
+short = "ФМІБ"
 url = "http://fmib.vntu.edu.ua/"
 
 [[department]]
