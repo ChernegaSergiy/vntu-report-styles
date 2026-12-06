@@ -129,6 +129,8 @@ The list was copied from the university website and may go out of date. To add o
 
 The file is read by a small reader built into the style, not by a full TOML parser, so keep to the format already used there: `[table]` and `[[table]]` headers, `key = "value"` lines, `aliases = ["a", "b"]` and comments on their own lines starting with `#`. A comment after a value, a quote inside a value or a value over several lines is not understood. Mistakes that the reader can detect stop the compilation with a message that names the problem: a missing id or name, an id or key used twice, an id that is not lowercase letters and digits, or a department that refers to an unknown faculty.
 
+#### Student details
+
 Set the student details in the same preamble:
 
 ```latex
