@@ -1,8 +1,12 @@
 # Structure of Vinnytsia National Technical University (VNTU): faculties and
 # departments, as listed on the university website.
 #
-# This file is the source of truth. After editing it, run `make structure` to
-# regenerate vntu-structure.sty, which the report style reads.
+# The report style reads this file when the document is compiled, so keep it in
+# a data folder next to the document. It is read by a small reader, not a full
+# TOML parser. Use only: [table] and [[table]] headers, key = "value" lines,
+# aliases = ["a", "b"], and comments on their own lines starting with #. Do not
+# put a comment after a value, a quote inside a value or a value over several
+# lines.
 #
 # Departments:
 #   id       Latin key used in \reportdepartment{...}; lowercase letters and digits.
