@@ -96,6 +96,37 @@ This variant without an emblem I made myself, since I haven't checked whether an
 
 Both `\makeVNTUtitle` and `\makeVNTUemblemtitle` use the settings shown in the usage example above. Set `\reportheader{...}` to the institution, faculty and department, using `\\` between lines. Set `\reportplaceyear{...}` to the full city and year line. Each field defaults to empty. When updating an existing report, add both commands to its preamble to retain both blocks.
 
+#### Faculty and department
+
+Instead of typing the header by hand, name the department and the style fills in the ministry, the university, the faculty and the department:
+
+```latex
+\reportdepartment{ksu}
+```
+
+This gives:
+
+```text
+Міністерство освіти і науки України
+Вінницький національний технічний університет
+Факультет інтелектуальних інформаційних технологій та автоматизації
+Кафедра комп'ютерних систем управління
+```
+
+The key is the department id from [`data/structure.toml`](data/structure.toml) (`ksu`, `aiit`, `physics`, `philosophy`, ...). A department that has a Ukrainian abbreviation in that file also accepts it, in either case: `КСУ` and `ксу` both work. Which department to name depends on your university's requirements, which this project has not verified. A specialty can be shared by two departments and a discipline can belong to a third, so check the requirements or ask the teacher if unsure.
+
+To leave the faculty line out, pass `faculty=false`. A department that is not under a faculty, such as `military`, never prints one.
+
+```latex
+\reportdepartment[faculty=false]{physics}
+```
+
+`\reportheader{...}` still works and can be combined with this command: whichever comes last in the preamble wins.
+
+The names come from `vntu-structure.sty`, so upload it next to `vntu-report.sty` (on Overleaf as well). Without it `\reportdepartment` stops with an error that says so, while documents that only use `\reportheader` keep building.
+
+The list was copied from the university website and may go out of date. To add or fix a department, edit `data/structure.toml` and run `make structure`, which regenerates `vntu-structure.sty` and needs Python 3.11 or newer. Commit both files. `make check-structure` fails if the generated file is out of date. Add a `short` abbreviation to a department only when you are sure of it.
+
 Set the student details in the same preamble:
 
 ```latex
