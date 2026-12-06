@@ -41,6 +41,7 @@ url = "http://feeem.vntu.edu.ua/"
 [[faculty]]
 id = "fitki"
 name = "Факультет інформаційних технологій та комп'ютерної інженерії"
+short = "ФІТКІ"
 url = "https://fitki.vntu.edu.ua/"
 
 [[faculty]]
