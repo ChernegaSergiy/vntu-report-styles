@@ -21,8 +21,6 @@
 ministry = "Міністерство освіти і науки України"
 name = "Вінницький національний технічний університет"
 
-# --- Faculties ---------------------------------------------------------------
-
 [[faculty]]
 id = "fiita"
 name = "Факультет інтелектуальних інформаційних технологій та автоматизації"
@@ -60,8 +58,6 @@ id = "fmib"
 name = "Факультет менеджменту та інформаційної безпеки"
 url = "http://fmib.vntu.edu.ua/"
 
-# --- Departments: ФІІТА ------------------------------------------------------
-
 [[department]]
 id = "aiit"
 faculty = "fiita"
@@ -87,8 +83,6 @@ id = "sait"
 faculty = "fiita"
 name = "Кафедра системного аналізу та інформаційних технологій"
 url = "https://sait.vntu.edu.ua/"
-
-# --- Departments: building, civil and environmental engineering -------------
 
 [[department]]
 id = "eeb"
@@ -126,8 +120,6 @@ faculty = "bcei"
 name = "Кафедра іноземних мов"
 url = "http://im.vntu.edu.ua/?lang=ua"
 
-# --- Departments: power engineering and electromechanics --------------------
-
 [[department]]
 id = "ess"
 faculty = "feeem"
@@ -157,8 +149,6 @@ id = "physics"
 faculty = "feeem"
 name = "Кафедра загальної фізики"
 url = "https://iq.vntu.edu.ua/departs/index.php?id=239"
-
-# --- Departments: information technology and computer engineering ----------
 
 [[department]]
 id = "ot"
@@ -190,8 +180,6 @@ faculty = "fitki"
 name = "Кафедра безпеки життєдіяльності та педагогіки безпеки"
 url = "http://bgd.vntu.edu.ua/"
 
-# --- Departments: mechanical engineering and transport ---------------------
-
 [[department]]
 id = "tam"
 faculty = "fmt"
@@ -215,8 +203,6 @@ id = "pe"
 faculty = "fmt"
 name = "Кафедра фізичного виховання"
 url = "https://jetiq.vntu.edu.ua/departs/index.php?id=215"
-
-# --- Departments: information electronic systems ----------------------------
 
 [[department]]
 id = "rt"
@@ -248,8 +234,6 @@ faculty = "inrtzp"
 name = "Кафедра суспільно-політичних наук"
 url = "https://iq.vntu.edu.ua/departs/index.php?id=223"
 
-# --- Departments: management and information security ----------------------
-
 [[department]]
 id = "mme"
 faculty = "fmib"
@@ -279,8 +263,6 @@ id = "pfd"
 faculty = "fmib"
 name = "Кафедра підприємництва, логістики та менеджменту"
 url = "http://pfd.vntu.edu.ua/"
-
-# --- Departments outside the faculties --------------------------------------
 
 [[department]]
 id = "military"
