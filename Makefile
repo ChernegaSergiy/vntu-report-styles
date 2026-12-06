@@ -4,7 +4,7 @@ IMAGES  := docs/images
 # The example loads the style from the repository root.
 export TEXINPUTS := $(CURDIR):
 
-.PHONY: all example screenshots clean
+.PHONY: all example screenshots structure check-structure clean
 
 all: screenshots
 
@@ -20,6 +20,14 @@ screenshots: $(EXAMPLE)/main.pdf
 	pdftoppm -r 90 -png -singlefile -f 2 -l 2 $< $(IMAGES)/contents
 	pdftoppm -r 90 -png -singlefile -f 3 -l 3 $< $(IMAGES)/text
 	pdftoppm -r 90 -png -singlefile -f 4 -l 4 $< $(IMAGES)/code
+
+# vntu-structure.sty is generated from data/structure.toml and committed, so
+# users do not need Python. Run this after editing the data file.
+structure:
+	python3 scripts/gen_structure.py
+
+check-structure:
+	python3 scripts/gen_structure.py --check
 
 clean:
 	cd $(EXAMPLE) && latexmk -c
