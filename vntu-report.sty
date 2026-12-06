@@ -651,6 +651,67 @@
 \newcommand{\reportheader}[1]{\renewcommand{\vntureportheader}{#1}}
 \newcommand{\reportplaceyear}[1]{\renewcommand{\vntureportplaceyear}{#1}}
 
+% \reportdepartment[faculty=false]{ksu} fills the header with the ministry, the
+% university, the faculty and the department from vntu-structure.sty, so the
+% names are not typed by hand. The key is a department id, its abbreviation
+% (КСУ or ксу) or an alias from data/structure.toml. The faculty line can be
+% dropped with faculty=false. \reportheader still sets the header manually,
+% and whichever comes last wins.
+\IfFileExists{vntu-structure.sty}{\RequirePackage{vntu-structure}}{}
+\ExplSyntaxOn
+\bool_new:N \l__vntu_dept_faculty_bool
+\keys_define:nn { vntu/department }
+  { faculty .bool_set:N = \l__vntu_dept_faculty_bool }
+\msg_new:nnn { vntu } { no-structure }
+  {
+    File~vntu-structure.sty~was~not~found.~
+    Put~it~next~to~vntu-report.sty~or~use~\protect\reportheader.
+  }
+\msg_new:nnn { vntu } { unknown-department }
+  {
+    Unknown~department~'#1'.~
+    Use~an~id~or~abbreviation~from~data/structure.toml.
+  }
+
+% The faculty line, or nothing when it is switched off or the department has
+% no faculty (for example military training).
+\cs_new:Npn \__vntu_dept_faculty_line:n #1
+  {
+    \bool_if:NT \l__vntu_dept_faculty_bool
+      {
+        \tl_if_empty:cF { vntu@dept@ #1 @faculty }
+          {
+            \use:c { vntu@faculty@ \use:c { vntu@dept@ #1 @faculty } }
+            \exp_not:N \\
+          }
+      }
+  }
+\cs_new_protected:Npn \__vntu_dept_header:n #1
+  {
+    \tl_gset:Ne \vntureportheader
+      {
+        \use:c { vntu@ministry } \exp_not:N \\
+        \use:c { vntu@university } \exp_not:N \\
+        \__vntu_dept_faculty_line:n {#1}
+        \use:c { vntu@dept@ #1 @name }
+      }
+  }
+\NewDocumentCommand \reportdepartment { O{} m }
+  {
+    \group_begin:
+    \bool_set_true:N \l__vntu_dept_faculty_bool
+    \keys_set:nn { vntu/department } {#1}
+    \cs_if_exist:cTF { vntu@ministry }
+      {
+        \cs_if_exist:cTF { vntu@alias@#2 }
+          { \exp_args:Ne \__vntu_dept_header:n { \use:c { vntu@alias@#2 } } }
+          { \msg_error:nnn { vntu } { unknown-department } {#2} }
+      }
+      { \msg_error:nn { vntu } { no-structure } }
+    \group_end:
+  }
+\ExplSyntaxOff
+
 % Build a title page from the assignment and reviewer details.
 \newcommand{\makeVNTUtitle}[6]{%
 % Arguments:
