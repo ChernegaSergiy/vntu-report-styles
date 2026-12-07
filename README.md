@@ -113,7 +113,7 @@ This gives:
 Кафедра комп'ютерних систем управління
 ```
 
-The key is the department id from [`data/structure.toml`](data/structure.toml) (`ksu`, `aiit`, `physics`, `philosophy`, ...). A department that has a Ukrainian abbreviation in that file also accepts it, in either case: `КСУ` and `ксу` both work. Which department to name depends on your university's requirements, which this project has not verified. A specialty can be shared by two departments and a discipline can belong to a third, so check the requirements or ask the teacher if unsure.
+The key can be the department id from [`data/structure.toml`](data/structure.toml) (`ksu`, `aiit`, `physics`, `philosophy`, ...), a Ukrainian abbreviation from that file (in either case: `КСУ` and `ксу` both work), or an alias from that file. Which department to name depends on your university's requirements, which this project has not verified. A specialty can be shared by two departments and a discipline can belong to a third, so check the requirements or ask the teacher if unsure.
 
 To leave the faculty line out, pass `faculty=false`. A department that is not under a faculty, such as `military`, never prints one.
 
