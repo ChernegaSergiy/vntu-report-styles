@@ -123,11 +123,11 @@ To leave the faculty line out, pass `faculty=false`. A department that is not un
 
 `\reportheader{...}` still works and can be combined with this command: whichever comes last in the preamble wins.
 
-The names are read from [`data/structure.toml`](data/structure.toml) when the document is compiled, so no extra tools are needed. Keep the file in a `data` folder next to the document (on Overleaf as well), or in any folder LaTeX searches for input files. Without it `\reportdepartment` stops with an error that says so, while documents that only use `\reportheader` keep building.
+The names are read from [`data/structure.toml`](data/structure.toml) when the document is compiled, so no extra tools are needed. Keep the file in a `data` folder next to the document (on Overleaf as well), or in any folder LaTeX searches for input files. Without it `\reportdepartment` reports an error that says so, while documents that only use `\reportheader` keep building.
 
 The list was copied from the university website and may go out of date. To add or fix a department, edit `data/structure.toml`; there is nothing to regenerate. Add a `short` abbreviation to a department only when you are sure of it.
 
-The file is read by a small reader built into the style, not by a full TOML parser, so keep to the format already used there: `[table]` and `[[table]]` headers, `key = "value"` lines, `aliases = ["a", "b"]` and comments on their own lines starting with `#`. A comment after a value, a quote inside a value or a value over several lines is not understood. Mistakes that the reader can detect stop the compilation with a message that names the problem: a missing id or name, an id or key used twice, an id that does not start with a letter or contains anything other than lowercase letters and digits, or a department that refers to an unknown faculty (this last one is reported only when that department is named in `\reportdepartment`).
+The file is read by a small reader built into the style, not by a full TOML parser, so keep to the format already used there: `[table]` and `[[table]]` headers, `key = "value"` lines, `aliases = ["a", "b"]` and comments on their own lines starting with `#`. A comment after a value, a quote inside a value or a value over several lines is not understood. Mistakes that the reader can detect report an error with a message that names the problem: a missing id or name, an id or key used twice, an id that does not start with a letter or contains anything other than lowercase letters and digits, or a department that refers to an unknown faculty (this last one is reported only when that department is named in `\reportdepartment`).
 
 #### Student details
 
