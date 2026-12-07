@@ -696,6 +696,11 @@
     Invalid~id~'#1'~in~data/structure.toml.~
     Use~lowercase~letters~and~digits,~starting~with~a~letter.
   }
+\msg_new:nnn { vntu } { bad-line }
+  {
+    Cannot~read~this~line~of~data/structure.toml:~#1.~
+    Use~key~=~"value"~with~nothing~after~the~closing~quote.
+  }
 \msg_new:nnn { vntu } { duplicate-key }
   { The~key~'#1'~is~used~by~two~entries~in~data/structure.toml. }
 \msg_new:nnn { vntu } { duplicate-id }
@@ -844,7 +849,7 @@
                       { \seq_item:Nn \l__vntu_toml_match_seq { 2 } }
                   }
                   {
-                    \regex_extract_once:nnNT
+                    \regex_extract_once:nnNTF
                       { \A \s* (\w+) \s* = \s* " (.*) " \s* \Z } {#1}
                       \l__vntu_toml_match_seq
                       {
@@ -852,6 +857,7 @@
                           { \seq_item:Nn \l__vntu_toml_match_seq { 2 } }
                           { \seq_item:Nn \l__vntu_toml_match_seq { 3 } }
                       }
+                      { \msg_error:nnn { vntu } { bad-line } {#1} }
                   }
               }
           }
