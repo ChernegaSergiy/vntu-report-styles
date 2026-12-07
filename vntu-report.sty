@@ -855,7 +855,7 @@
                   }
                   {
                     \regex_extract_once:nnNTF
-                      { \A \s* (\w+) \s* = \s* " (.*) " \s* \Z } {#1}
+                      { \A \s* (\w+) \s* = \s* " ([^"]*) " \s* \Z } {#1}
                       \l__vntu_toml_match_seq
                       {
                         \exp_args:Nee \__vntu_toml_set:nn
