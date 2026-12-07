@@ -1,0 +1,277 @@
+# Structure of Vinnytsia National Technical University (VNTU): faculties and
+# departments, as listed on the university website.
+#
+# The report style reads this file when the document is compiled, so keep it in
+# a data folder next to the document. It is read by a small reader, not a full
+# TOML parser. Use only: [table] and [[table]] headers, key = "value" lines,
+# aliases = ["a", "b"], and comments on their own lines starting with #. Do not
+# put a comment after a value, a quote inside a value or a value over several
+# lines.
+#
+# Departments:
+#   id       Latin key used in \reportdepartment{...}; lowercase letters and digits.
+#   faculty  id of the faculty the department belongs to; omit if it has none.
+#   name     Name as printed in the title-page header.
+#   short    Optional Ukrainian abbreviation, accepted as a key too (КСУ and
+#            ксу both work). Add one only when you are sure of it.
+#   aliases  Optional extra keys.
+#   url      Department page; informational, not used in the style.
+
+[university]
+ministry = "Міністерство освіти і науки України"
+name = "Вінницький національний технічний університет"
+
+[[faculty]]
+id = "fiita"
+name = "Факультет інтелектуальних інформаційних технологій та автоматизації"
+short = "ФІІТА"
+url = "https://fiita.vntu.edu.ua/"
+
+[[faculty]]
+id = "bcei"
+name = "Факультет будівництва, цивільної та екологічної інженерії"
+short = "ФБЦЕІ"
+url = "https://bcei.vntu.edu.ua/"
+
+[[faculty]]
+id = "feeem"
+name = "Факультет електроенергетики та електромеханіки"
+short = "ФЕЕЕМ"
+url = "http://feeem.vntu.edu.ua/"
+
+[[faculty]]
+id = "fitki"
+name = "Факультет інформаційних технологій та комп'ютерної інженерії"
+short = "ФІТКІ"
+url = "https://fitki.vntu.edu.ua/"
+
+[[faculty]]
+id = "fmt"
+name = "Факультет машинобудування та транспорту"
+short = "ФМТ"
+url = "http://fmt.vntu.edu.ua/"
+
+[[faculty]]
+id = "inrtzp"
+name = "Факультет інформаційних електронних систем"
+short = "ФІЕС"
+url = "http://inrtzp.vntu.edu.ua/ua/"
+
+[[faculty]]
+id = "fmib"
+name = "Факультет менеджменту та інформаційної безпеки"
+short = "ФМІБ"
+url = "http://fmib.vntu.edu.ua/"
+
+[[department]]
+id = "aiit"
+faculty = "fiita"
+name = "Кафедра автоматизації та інтелектуальних інформаційних технологій"
+short = "АІІТ"
+url = "http://aiit.vntu.edu.ua/"
+
+[[department]]
+id = "ksu"
+faculty = "fiita"
+name = "Кафедра комп'ютерних систем управління"
+short = "КСУ"
+url = "http://ksu.vntu.edu.ua/index.php?lang=uk"
+
+[[department]]
+id = "kn"
+faculty = "fiita"
+name = "Кафедра комп'ютерних наук"
+short = "КН"
+url = "http://kn.vntu.edu.ua/"
+
+[[department]]
+id = "sait"
+faculty = "fiita"
+name = "Кафедра системного аналізу та інформаційних технологій"
+short = "САІТ"
+url = "https://sait.vntu.edu.ua/"
+
+[[department]]
+id = "eeb"
+faculty = "bcei"
+name = "Кафедра екології, хімії та технологій захисту довкілля"
+url = "http://eeb.vntu.edu.ua/"
+
+[[department]]
+id = "tgp"
+faculty = "bcei"
+name = "Кафедра інженерних систем у будівництві"
+url = "http://tgp.vntu.edu.ua/"
+
+[[department]]
+id = "mba"
+faculty = "bcei"
+name = "Кафедра міського будівництва та архітектури"
+url = "https://mba.vntu.edu.ua/"
+
+[[department]]
+id = "pcb"
+faculty = "bcei"
+name = "Кафедра промислового та цивільного будівництва"
+url = "https://iq.vntu.edu.ua/departs/index.php?id=244&mode=new_item&f=641/site212/golovna.html"
+
+[[department]]
+id = "te"
+faculty = "bcei"
+name = "Кафедра теплоенергетики"
+url = "http://te.vntu.edu.ua/"
+
+[[department]]
+id = "im"
+faculty = "bcei"
+name = "Кафедра іноземних мов"
+url = "http://im.vntu.edu.ua/?lang=ua"
+
+[[department]]
+id = "ess"
+faculty = "feeem"
+name = "Кафедра електричних станцій та систем"
+url = "http://ess.ineeem.vntu.edu.ua/"
+
+[[department]]
+id = "cemsc"
+faculty = "feeem"
+name = "Кафедра комп'ютеризованих електромеханічних систем і комплексів"
+url = "https://cemsc.vntu.edu.ua/"
+
+[[department]]
+id = "philosophy"
+faculty = "feeem"
+name = "Кафедра філософії та гуманітарних наук"
+url = "https://iq.vntu.edu.ua/departs/index.php?id=213"
+
+[[department]]
+id = "eseem"
+faculty = "feeem"
+name = "Кафедра електротехнічних систем електроспоживання та енергетичного менеджменту"
+url = "http://eseem.ineeem.vntu.edu.ua/"
+
+[[department]]
+id = "physics"
+faculty = "feeem"
+name = "Кафедра загальної фізики"
+url = "https://iq.vntu.edu.ua/departs/index.php?id=239"
+
+[[department]]
+id = "ot"
+faculty = "fitki"
+name = "Кафедра обчислювальної техніки"
+url = "http://ot.vntu.edu.ua/"
+
+[[department]]
+id = "zi"
+faculty = "fitki"
+name = "Кафедра захисту інформації"
+url = "http://zi.vntu.edu.ua/"
+
+[[department]]
+id = "pz"
+faculty = "fitki"
+name = "Кафедра програмного забезпечення"
+url = "http://pz.vntu.edu.ua/"
+
+[[department]]
+id = "math"
+faculty = "fitki"
+name = "Кафедра вищої математики"
+url = "https://math.vntu.edu.ua/"
+
+[[department]]
+id = "bgd"
+faculty = "fitki"
+name = "Кафедра безпеки життєдіяльності та педагогіки безпеки"
+url = "http://bgd.vntu.edu.ua/"
+
+[[department]]
+id = "tam"
+faculty = "fmt"
+name = "Кафедра технології та автоматизації машинобудування"
+url = "http://tam.vntu.edu.ua/"
+
+[[department]]
+id = "gm"
+faculty = "fmt"
+name = "Кафедра галузевого машинобудування"
+url = "http://gm.vntu.edu.ua/"
+
+[[department]]
+id = "atm"
+faculty = "fmt"
+name = "Кафедра автомобілів та транспортного менеджменту"
+url = "http://atm.vntu.edu.ua/"
+
+[[department]]
+id = "pe"
+faculty = "fmt"
+name = "Кафедра фізичного виховання"
+url = "https://jetiq.vntu.edu.ua/departs/index.php?id=215"
+
+[[department]]
+id = "rt"
+faculty = "inrtzp"
+name = "Кафедра інформаційних радіоелектронних технологій і систем"
+url = "http://rt.vntu.edu.ua/"
+
+[[department]]
+id = "ics"
+faculty = "inrtzp"
+name = "Кафедра інфокомунікаційних систем і технологій"
+url = "https://iq.vntu.edu.ua/departs/index.php?id=248"
+
+[[department]]
+id = "bmi"
+faculty = "inrtzp"
+name = "Кафедра біомедичної інженерії та оптико-електронних систем"
+url = "http://bmi.vntu.edu.ua/"
+
+[[department]]
+id = "kmzn"
+faculty = "inrtzp"
+name = "Кафедра мовознавства"
+url = "https://kmzn.vntu.edu.ua/index.php/uk/"
+
+[[department]]
+id = "social"
+faculty = "inrtzp"
+name = "Кафедра суспільно-політичних наук"
+url = "https://iq.vntu.edu.ua/departs/index.php?id=223"
+
+[[department]]
+id = "mme"
+faculty = "fmib"
+name = "Кафедра менеджменту, маркетингу та економіки"
+url = "https://jetiq.vntu.edu.ua/departs/index.php?id=216"
+
+[[department]]
+id = "fk"
+faculty = "fmib"
+name = "Кафедра фінансів та інноваційного менеджменту"
+url = "http://fk.vntu.edu.ua/index.php?lang=ua"
+
+[[department]]
+id = "epvm"
+faculty = "fmib"
+name = "Кафедра економіки підприємства і виробничого менеджменту"
+url = "http://epvm.vntu.edu.ua/"
+
+[[department]]
+id = "mbis"
+faculty = "fmib"
+name = "Кафедра менеджменту та безпеки інформаційних систем"
+url = "http://fmib.vntu.edu.ua/%d0%ba%d0%b0%d1%84%d0%b5%d0%b4%d1%80%d0%b8/%d0%ba%d0%b0%d1%84%d0%b5%d0%b4%d1%80%d0%b0-%d0%bc%d0%b5%d0%bd%d0%b5%d0%b4%d0%b6%d0%bc%d0%b5%d0%bd%d1%82%d1%83-%d1%82%d0%b0-%d0%b1%d0%b5%d0%b7%d0%bf%d0%b5%d0%ba%d0%b8-%d1%96%d0%bd%d1%84%d0%be%d1%80/"
+
+[[department]]
+id = "pfd"
+faculty = "fmib"
+name = "Кафедра підприємництва, логістики та менеджменту"
+url = "http://pfd.vntu.edu.ua/"
+
+[[department]]
+id = "military"
+name = "Кафедра військової підготовки"
+url = "https://jetiq.vntu.edu.ua/departs/index.php?id=347"

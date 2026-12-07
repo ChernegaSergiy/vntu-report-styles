@@ -651,6 +651,306 @@
 \newcommand{\reportheader}[1]{\renewcommand{\vntureportheader}{#1}}
 \newcommand{\reportplaceyear}[1]{\renewcommand{\vntureportplaceyear}{#1}}
 
+% \reportdepartment[faculty=false]{ksu} fills the header with the ministry, the
+% university, the faculty and the department, read from data/structure.toml so
+% the names are not typed by hand. The key is a department id, its abbreviation
+% (КСУ or ксу, in any case) or an alias from that file. The faculty line can be
+% dropped with faculty=false. \reportheader still sets the header manually, and
+% whichever comes last wins.
+%
+% The data file is read the first time \reportdepartment is used. The reader
+% understands only the subset of TOML that file uses: [table] and [[table]]
+% headers, key = "value" lines, aliases = ["a", "b"], and comment lines that
+% start with #. A comment after a value is not supported.
+\ExplSyntaxOn
+\bool_new:N \l__vntu_dept_faculty_bool
+\bool_new:N \g__vntu_structure_loaded_bool
+\ior_new:N \g__vntu_toml_ior
+\seq_new:N \l__vntu_toml_match_seq
+\str_new:N \l__vntu_toml_table_str
+\str_new:N \l__vntu_toml_id_str
+\str_new:N \l__vntu_toml_faculty_str
+\str_new:N \l__vntu_toml_name_str
+\str_new:N \l__vntu_toml_short_str
+\clist_new:N \l__vntu_toml_aliases_clist
+
+\keys_define:nn { vntu/department }
+  { faculty .bool_set:N = \l__vntu_dept_faculty_bool }
+
+\msg_new:nnn { vntu } { no-structure }
+  {
+    File~data/structure.toml~was~not~found.~
+    Put~it~in~a~data~folder~next~to~the~document~or~use~\protect\reportheader.
+  }
+\msg_new:nnn { vntu } { unknown-department }
+  {
+    Unknown~department~'#1'.~
+    Use~an~id~or~abbreviation~from~data/structure.toml.
+  }
+\msg_new:nnn { vntu } { unknown-faculty }
+  { Department~'#1'~refers~to~the~unknown~faculty~'#2'. }
+\msg_new:nnn { vntu } { incomplete-entry }
+  { A~[[#1]]~entry~in~data/structure.toml~has~no~id~or~no~name. }
+\msg_new:nnn { vntu } { bad-id }
+  {
+    Invalid~id~'#1'~in~data/structure.toml.~
+    Use~lowercase~letters~and~digits,~starting~with~a~letter.
+  }
+\msg_new:nnn { vntu } { incomplete-university }
+  {
+    The~[university]~table~in~data/structure.toml~needs~both~
+    ministry~and~name.
+  }
+\msg_new:nnn { vntu } { unknown-key }
+  {
+    Unknown~key~'#1'~in~data/structure.toml.~
+    Known~keys~are~ministry~and~name~(university);~
+    id,~faculty,~name,~short,~url~and~aliases~(faculties~and~departments).
+  }
+\msg_new:nnn { vntu } { bad-line }
+  {
+    Cannot~read~this~line~of~data/structure.toml:~#1.~
+    Use~key~=~"value"~with~nothing~after~the~closing~quote.
+  }
+\msg_new:nnn { vntu } { duplicate-key }
+  { The~key~'#1'~is~used~by~two~entries~in~data/structure.toml. }
+\msg_new:nnn { vntu } { duplicate-id }
+  { The~id~'#1'~is~used~by~two~entries~in~data/structure.toml. }
+
+\cs_new_protected:Npn \__vntu_toml_clear:
+  {
+    \str_clear:N \l__vntu_toml_id_str
+    \str_clear:N \l__vntu_toml_faculty_str
+    \str_clear:N \l__vntu_toml_name_str
+    \str_clear:N \l__vntu_toml_short_str
+    \clist_clear:N \l__vntu_toml_aliases_clist
+  }
+
+% Make a key (id, abbreviation or alias) point to the current id. Keys are
+% case-folded, so КСУ, ксу and Ксу are the same key.
+\cs_new_protected:Npn \__vntu_toml_register_key:n #1
+  {
+    \str_if_empty:nF {#1}
+      {
+        \cs_if_exist:cT { vntu@alias@ \str_foldcase:n {#1} }
+          {
+            \str_if_eq:eeF
+              { \use:c { vntu@alias@ \str_foldcase:n {#1} } }
+              { \l__vntu_toml_id_str }
+              { \msg_error:nnn { vntu } { duplicate-key } {#1} }
+          }
+        \tl_gset:cV { vntu@alias@ \str_foldcase:n {#1} } \l__vntu_toml_id_str
+      }
+  }
+\cs_generate_variant:Nn \__vntu_toml_register_key:n { V }
+
+% Check the entry collected so far and, if it is complete, store it with
+% #1 (a function taking the id). A table with no fields at all, such as
+% [university], is skipped without a message.
+\cs_new_protected:Npn \__vntu_toml_store:N #1
+  {
+    \bool_lazy_all:nTF
+      {
+        { \str_if_empty_p:N \l__vntu_toml_id_str }
+        { \str_if_empty_p:N \l__vntu_toml_name_str }
+        { \str_if_empty_p:N \l__vntu_toml_faculty_str }
+        { \str_if_empty_p:N \l__vntu_toml_short_str }
+        { \clist_if_empty_p:N \l__vntu_toml_aliases_clist }
+      }
+      { }
+      {
+        \bool_lazy_or:nnTF
+          { \str_if_empty_p:N \l__vntu_toml_id_str }
+          { \str_if_empty_p:N \l__vntu_toml_name_str }
+          { \msg_error:nnV { vntu } { incomplete-entry } \l__vntu_toml_table_str }
+          {
+            \regex_match:nVF { \A [a-z][a-z0-9]* \Z } \l__vntu_toml_id_str
+              {
+                \msg_error:nnV { vntu } { bad-id } \l__vntu_toml_id_str
+              }
+            #1
+          }
+      }
+  }
+
+\cs_new_protected:Npn \__vntu_toml_store_department:
+  {
+    \cs_if_exist:cT { vntu@dept@ \l__vntu_toml_id_str @name }
+      { \msg_error:nnV { vntu } { duplicate-id } \l__vntu_toml_id_str }
+    \tl_gset:cV { vntu@dept@ \l__vntu_toml_id_str @name }
+      \l__vntu_toml_name_str
+    \tl_gset:cV { vntu@dept@ \l__vntu_toml_id_str @faculty }
+      \l__vntu_toml_faculty_str
+    \__vntu_toml_register_key:V \l__vntu_toml_id_str
+    \__vntu_toml_register_key:V \l__vntu_toml_short_str
+    \clist_map_function:NN \l__vntu_toml_aliases_clist
+      \__vntu_toml_register_key:n
+  }
+\cs_new_protected:Npn \__vntu_toml_store_faculty:
+  {
+    \cs_if_exist:cT { vntu@faculty@ \l__vntu_toml_id_str }
+      { \msg_error:nnV { vntu } { duplicate-id } \l__vntu_toml_id_str }
+    \tl_gset:cV { vntu@faculty@ \l__vntu_toml_id_str } \l__vntu_toml_name_str
+  }
+
+% Store the entry collected so far, when a new table starts or the file ends.
+\cs_new_protected:Npn \__vntu_toml_flush:
+  {
+    \str_if_eq:VnT \l__vntu_toml_table_str { department }
+      { \__vntu_toml_store:N \__vntu_toml_store_department: }
+    \str_if_eq:VnT \l__vntu_toml_table_str { faculty }
+      { \__vntu_toml_store:N \__vntu_toml_store_faculty: }
+    \__vntu_toml_clear:
+  }
+
+\cs_new_protected:Npn \__vntu_toml_set:nn #1#2
+  {
+    \str_if_eq:VnTF \l__vntu_toml_table_str { university }
+      {
+        \str_case:nnF {#1}
+          {
+            { ministry } { \tl_gset:cn { vntu@ministry } {#2} }
+            { name }     { \tl_gset:cn { vntu@university } {#2} }
+          }
+          { \msg_error:nnn { vntu } { unknown-key } {#1} }
+      }
+      {
+        \str_case:nnF {#1}
+          {
+            { id }      { \str_set:Nn \l__vntu_toml_id_str {#2} }
+            { faculty } { \str_set:Nn \l__vntu_toml_faculty_str {#2} }
+            { name }    { \str_set:Nn \l__vntu_toml_name_str {#2} }
+            { short }   { \str_set:Nn \l__vntu_toml_short_str {#2} }
+            { url }     { }
+          }
+          { \msg_error:nnn { vntu } { unknown-key } {#1} }
+      }
+  }
+
+% aliases = ["a", "b"]: drop the quotes and spaces, then split on commas.
+\cs_new_protected:Npn \__vntu_toml_set_aliases:n #1
+  {
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \regex_replace_all:nnN { [\s"] } { } \l_tmpa_tl
+    \clist_set_eq:NN \l__vntu_toml_aliases_clist \l_tmpa_tl
+  }
+
+\cs_new_protected:Npn \__vntu_toml_line:n #1
+  {
+    \regex_match:nnF { \A \s* ( \# | \Z ) } {#1}
+      {
+        \regex_extract_once:nnNTF { \A \[\[ (\w+) \]\] \s* \Z } {#1}
+          \l__vntu_toml_match_seq
+          {
+            \__vntu_toml_flush:
+            \str_set:Ne \l__vntu_toml_table_str
+              { \seq_item:Nn \l__vntu_toml_match_seq { 2 } }
+          }
+          {
+            \regex_extract_once:nnNTF { \A \[ (\w+) \] \s* \Z } {#1}
+              \l__vntu_toml_match_seq
+              {
+                \__vntu_toml_flush:
+                \str_set:Ne \l__vntu_toml_table_str
+                  { \seq_item:Nn \l__vntu_toml_match_seq { 2 } }
+              }
+              {
+                \regex_extract_once:nnNTF
+                  { \A \s* aliases \s* = \s* \[ \s* ( (?: " [^"]* " (?: \s* , \s* " [^"]* " )* )? ) \s* \] \s* \Z } {#1}
+                  \l__vntu_toml_match_seq
+                  {
+                    \exp_args:Ne \__vntu_toml_set_aliases:n
+                      { \seq_item:Nn \l__vntu_toml_match_seq { 2 } }
+                  }
+                  {
+                    \regex_extract_once:nnNTF
+                      { \A \s* (\w+) \s* = \s* " ([^"]*) " \s* \Z } {#1}
+                      \l__vntu_toml_match_seq
+                      {
+                        \exp_args:Nee \__vntu_toml_set:nn
+                          { \seq_item:Nn \l__vntu_toml_match_seq { 2 } }
+                          { \seq_item:Nn \l__vntu_toml_match_seq { 3 } }
+                      }
+                      { \msg_error:nnn { vntu } { bad-line } {#1} }
+                  }
+              }
+          }
+      }
+  }
+
+\cs_new_protected:Npn \__vntu_structure_load:
+  {
+    \bool_gset_true:N \g__vntu_structure_loaded_bool
+    \file_if_exist:nTF { data/structure.toml }
+      {
+        \__vntu_toml_clear:
+        \str_clear:N \l__vntu_toml_table_str
+        \ior_open:Nn \g__vntu_toml_ior { data/structure.toml }
+        \ior_str_map_inline:Nn \g__vntu_toml_ior { \__vntu_toml_line:n {##1} }
+        \ior_close:N \g__vntu_toml_ior
+        \__vntu_toml_flush:
+        \bool_lazy_and:nnF
+          { \cs_if_exist_p:c { vntu@ministry } }
+          { \cs_if_exist_p:c { vntu@university } }
+          { \msg_error:nn { vntu } { incomplete-university } }
+      }
+      { \msg_error:nn { vntu } { no-structure } }
+  }
+
+% The faculty line, or nothing when it is switched off or the department has
+% no faculty (for example military training).
+\cs_new:Npn \__vntu_dept_faculty_line:n #1
+  {
+    \bool_if:NT \l__vntu_dept_faculty_bool
+      {
+        \tl_if_empty:cF { vntu@dept@ #1 @faculty }
+          {
+            \use:c { vntu@faculty@ \use:c { vntu@dept@ #1 @faculty } }
+            \exp_not:N \\
+          }
+      }
+  }
+\cs_new_protected:Npn \__vntu_dept_header:n #1
+  {
+    \tl_if_empty:cF { vntu@dept@ #1 @faculty }
+      {
+        \cs_if_exist:cF { vntu@faculty@ \use:c { vntu@dept@ #1 @faculty } }
+          {
+            \msg_error:nnnn { vntu } { unknown-faculty } {#1}
+              { \use:c { vntu@dept@ #1 @faculty } }
+          }
+      }
+    \tl_gset:Ne \vntureportheader
+      {
+        \use:c { vntu@ministry } \exp_not:N \\
+        \use:c { vntu@university } \exp_not:N \\
+        \cs_if_exist:cT
+          { vntu@faculty@ \use:c { vntu@dept@ #1 @faculty } }
+          { \__vntu_dept_faculty_line:n {#1} }
+        \use:c { vntu@dept@ #1 @name }
+      }
+  }
+\NewDocumentCommand \reportdepartment { O{} m }
+  {
+    \group_begin:
+    \bool_set_true:N \l__vntu_dept_faculty_bool
+    \keys_set:nn { vntu/department } {#1}
+    \bool_if:NF \g__vntu_structure_loaded_bool { \__vntu_structure_load: }
+    \bool_lazy_and:nnT
+      { \cs_if_exist_p:c { vntu@ministry } }
+      { \cs_if_exist_p:c { vntu@university } }
+      {
+        \cs_if_exist:cTF { vntu@alias@ \str_foldcase:n {#2} }
+          {
+            \exp_args:Ne \__vntu_dept_header:n
+              { \use:c { vntu@alias@ \str_foldcase:n {#2} } }
+          }
+          { \msg_error:nnn { vntu } { unknown-department } {#2} }
+      }
+    \group_end:
+  }
+\ExplSyntaxOff
+
 % Build a title page from the assignment and reviewer details.
 \newcommand{\makeVNTUtitle}[6]{%
 % Arguments:

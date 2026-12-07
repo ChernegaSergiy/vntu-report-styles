@@ -96,6 +96,41 @@ This variant without an emblem I made myself, since I haven't checked whether an
 
 Both `\makeVNTUtitle` and `\makeVNTUemblemtitle` use the settings shown in the usage example above. Set `\reportheader{...}` to the institution, faculty and department, using `\\` between lines. Set `\reportplaceyear{...}` to the full city and year line. Each field defaults to empty. When updating an existing report, add both commands to its preamble to retain both blocks.
 
+#### Faculty and department
+
+Instead of typing the header by hand, name the department and the style fills in the ministry, the university, the faculty and the department:
+
+```latex
+\reportdepartment{ksu}
+```
+
+This gives:
+
+```text
+Міністерство освіти і науки України
+Вінницький національний технічний університет
+Факультет інтелектуальних інформаційних технологій та автоматизації
+Кафедра комп'ютерних систем управління
+```
+
+The key can be the department id from [`data/structure.toml`](data/structure.toml) (`ksu`, `aiit`, `physics`, `philosophy`, ...), a Ukrainian abbreviation from that file (in either case: `КСУ` and `ксу` both work), or an alias from that file. Which department to name depends on your university's requirements, which this project has not verified. A specialty can be shared by two departments and a discipline can belong to a third, so check the requirements or ask the teacher if unsure.
+
+To leave the faculty line out, pass `faculty=false`. A department that is not under a faculty, such as `military`, never prints one.
+
+```latex
+\reportdepartment[faculty=false]{physics}
+```
+
+`\reportheader{...}` still works and can be combined with this command: whichever comes last in the preamble wins.
+
+The names are read from [`data/structure.toml`](data/structure.toml) when the document is compiled, so no extra tools are needed. Keep the file in a `data` folder next to the document (on Overleaf as well), or in any folder LaTeX searches for input files. Without it `\reportdepartment` reports an error that says so, while documents that only use `\reportheader` keep building.
+
+The list was copied from the university website and may go out of date. To add or fix a department, edit `data/structure.toml`; there is nothing to regenerate. Add a `short` abbreviation to a department only when you are sure of it.
+
+The file is read by a small reader built into the style, not by a full TOML parser, so keep to the format already used there: `[table]` and `[[table]]` headers, `key = "value"` lines, `aliases = ["a", "b"]` and comments on their own lines starting with `#`. A comment after a value, a quote inside a value or a value over several lines is not understood. Mistakes that the reader can detect report an error with a message that names the problem: a missing id or name, an id or key used twice, an id that does not start with a letter or contains anything other than lowercase letters and digits, or a department that refers to an unknown faculty (this last one is reported only when that department is named in `\reportdepartment`).
+
+#### Student details
+
 Set the student details in the same preamble:
 
 ```latex
