@@ -696,6 +696,11 @@
     Invalid~id~'#1'~in~data/structure.toml.~
     Use~lowercase~letters~and~digits,~starting~with~a~letter.
   }
+\msg_new:nnn { vntu } { incomplete-university }
+  {
+    The~[university]~table~in~data/structure.toml~needs~both~
+    ministry~and~name.
+  }
 \msg_new:nnn { vntu } { bad-line }
   {
     Cannot~read~this~line~of~data/structure.toml:~#1.~
@@ -875,6 +880,10 @@
         \ior_str_map_inline:Nn \g__vntu_toml_ior { \__vntu_toml_line:n {##1} }
         \ior_close:N \g__vntu_toml_ior
         \__vntu_toml_flush:
+        \bool_lazy_and:nnF
+          { \cs_if_exist_p:c { vntu@ministry } }
+          { \cs_if_exist_p:c { vntu@university } }
+          { \msg_error:nn { vntu } { incomplete-university } }
       }
       { \msg_error:nn { vntu } { no-structure } }
   }
@@ -918,7 +927,9 @@
     \bool_set_true:N \l__vntu_dept_faculty_bool
     \keys_set:nn { vntu/department } {#1}
     \bool_if:NF \g__vntu_structure_loaded_bool { \__vntu_structure_load: }
-    \cs_if_exist:cT { vntu@ministry }
+    \bool_lazy_and:nnT
+      { \cs_if_exist_p:c { vntu@ministry } }
+      { \cs_if_exist_p:c { vntu@university } }
       {
         \cs_if_exist:cTF { vntu@alias@ \str_foldcase:n {#2} }
           {
