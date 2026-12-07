@@ -847,7 +847,7 @@
               }
               {
                 \regex_extract_once:nnNTF
-                  { \A \s* aliases \s* = \s* \[ (.*) \] \s* \Z } {#1}
+                  { \A \s* aliases \s* = \s* \[ \s* ( (?: " [^"]* " (?: \s* , \s* " [^"]* " )* )? ) \s* \] \s* \Z } {#1}
                   \l__vntu_toml_match_seq
                   {
                     \exp_args:Ne \__vntu_toml_set_aliases:n
