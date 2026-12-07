@@ -701,6 +701,12 @@
     The~[university]~table~in~data/structure.toml~needs~both~
     ministry~and~name.
   }
+\msg_new:nnn { vntu } { unknown-key }
+  {
+    Unknown~key~'#1'~in~data/structure.toml.~
+    Known~keys~are~ministry~and~name~(university);~
+    id,~faculty,~name,~short,~url~and~aliases~(faculties~and~departments).
+  }
 \msg_new:nnn { vntu } { bad-line }
   {
     Cannot~read~this~line~of~data/structure.toml:~#1.~
@@ -801,20 +807,23 @@
   {
     \str_if_eq:VnTF \l__vntu_toml_table_str { university }
       {
-        \str_case:nn {#1}
+        \str_case:nnF {#1}
           {
             { ministry } { \tl_gset:cn { vntu@ministry } {#2} }
             { name }     { \tl_gset:cn { vntu@university } {#2} }
           }
+          { \msg_error:nnn { vntu } { unknown-key } {#1} }
       }
       {
-        \str_case:nn {#1}
+        \str_case:nnF {#1}
           {
             { id }      { \str_set:Nn \l__vntu_toml_id_str {#2} }
             { faculty } { \str_set:Nn \l__vntu_toml_faculty_str {#2} }
             { name }    { \str_set:Nn \l__vntu_toml_name_str {#2} }
             { short }   { \str_set:Nn \l__vntu_toml_short_str {#2} }
+            { url }     { }
           }
+          { \msg_error:nnn { vntu } { unknown-key } {#1} }
       }
   }
 
