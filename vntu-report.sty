@@ -888,15 +888,12 @@
   }
 \cs_new_protected:Npn \__vntu_dept_header:n #1
   {
-    \bool_if:NT \l__vntu_dept_faculty_bool
+    \tl_if_empty:cF { vntu@dept@ #1 @faculty }
       {
-        \tl_if_empty:cF { vntu@dept@ #1 @faculty }
+        \cs_if_exist:cF { vntu@faculty@ \use:c { vntu@dept@ #1 @faculty } }
           {
-            \cs_if_exist:cF { vntu@faculty@ \use:c { vntu@dept@ #1 @faculty } }
-              {
-                \msg_error:nnnn { vntu } { unknown-faculty } {#1}
-                  { \use:c { vntu@dept@ #1 @faculty } }
-              }
+            \msg_error:nnnn { vntu } { unknown-faculty } {#1}
+              { \use:c { vntu@dept@ #1 @faculty } }
           }
       }
     \tl_gset:Ne \vntureportheader
